@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "public",
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index.mjs" }],
   "functions": { "api/index.mjs": { "maxDuration": 60 } }
 }
