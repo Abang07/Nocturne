@@ -521,21 +521,28 @@ window.onYouTubeIframeAPIReady=()=>{
     onError:()=>{if(cur&&playing!==cur.id){playing=cur.id;player.loadVideoById(cur.id)}else next()}
   }});
 };
-function play(key,i){queue=[...(L[key]||[])];qi=i;load()}
-let filling=false;
-async function refill(){
-  if(filling||!cur||queue.length-qi-1>=6)return;
-  filling=true;
-  try{
-    const seeds=[queue[queue.length-1],cur].filter(x=>x&&x.src!=="au"&&x.id);
-    for(const sd of seeds){
-      const r=await api("/api/radio/"+encodeURIComponent(sd.id)+"?q="+encodeURIComponent(((sd.artist||"")+" "+(sd.title||"")).trim()));
-      const have=new Set(queue.map(x=>x.id));
-      const add=(Array.isArray(r)?r:[]).filter(x=>x&&x.id&&!have.has(x.id));
-      if(add.length){queue.push(...add);break}
-    }
-  }catch{}
-  filling=false;
+function play(key,i){
+  const all=L[key]||[],s=all[i];
+  if(s&&s.src!=="au"){queue=[s];qi=0}else{queue=[...all];qi=i}
+  load();
+}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let fillP=null;
+function refill(){
+  if(fillP)return fillP;
+  if(!cur||queue.length-qi-1>=6)return Promise.resolve();
+  fillP=(async()=>{
+    try{
+      const pool=[...new Set(queue.slice(Math.max(0,queue.length-4)).concat(cur))].filter(x=>x&&x.src!=="au"&&x.id);
+      for(const sd of shuf(pool).slice(0,3)){
+        const r=await api("/api/radio/"+encodeURIComponent(sd.id)+"?q="+encodeURIComponent(((sd.artist||"")+" "+(sd.title||"")).trim()));
+        const have=new Set(queue.map(x=>x.id));
+        const add=shuf((Array.isArray(r)?r:[]).filter(x=>x&&x.id&&!have.has(x.id)));
+        if(add.length){queue.push(...add);break}
+      }
+    }catch{}
+  })().finally(()=>{fillP=null});
+  return fillP;
 }
 function load(){
   const s=queue[qi];if(!s)return;cur=s;s.cnt=0;reg[s.id]=s;refill();
@@ -580,7 +587,7 @@ function syncLyr(c){
   const el=ps[k];
   if(el&&$("#np").classList.contains("open"))b.scrollTo({top:el.offsetTop-b.clientHeight/2+el.clientHeight/2,behavior:"smooth"});
 }
-const next=()=>{if(qi<queue.length-1){qi++;load()}};
+const next=()=>{if(qi<queue.length-1){qi++;load()}else if(cur&&cur.src!=="au"){refill().then(()=>{if(qi<queue.length-1){qi++;load()}})}};
 const prev=()=>{if(qi>0){qi--;load()}};
 const hl=()=>document.querySelectorAll(".row[data-id]").forEach(e=>e.classList.toggle("on",!!cur&&e.dataset.id===cur.id));
 setInterval(()=>{
