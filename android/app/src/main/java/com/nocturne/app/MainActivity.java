@@ -23,12 +23,17 @@ public class MainActivity extends Activity {
     static final String DEFAULT_URL = "https://heat-quotes-tabs-hong.trycloudflare.com";
     static final String HOOK =
         "(function(){if(window.__nb)return;window.__nb=1;setInterval(function(){try{"
-        + "var ms=navigator.mediaSession,m=ms&&ms.metadata;if(!m)return;"
-        + "var art=(m.artwork&&m.artwork.length)?m.artwork[0].src:'';"
+        + "var c=(typeof cur!=='undefined'&&cur&&typeof cur==='object')?cur:null;"
+        + "var ms=navigator.mediaSession,m=ms&&ms.metadata;"
+        + "var title=c?(c.title||''):(m?m.title:'');var artist=c?(c.artist||''):(m?m.artist:'');"
+        + "if(!title)return;"
+        + "var art=(c&&c.cover)?String(c.cover).replace('w300-h300','w512-h512'):((m&&m.artwork&&m.artwork.length)?m.artwork[0].src:'');"
         + "var a=(typeof au!=='undefined')?au:null;"
-        + "var pos=(a&&isFinite(a.currentTime))?Math.floor(a.currentTime*1000):0;"
-        + "var dur=(a&&isFinite(a.duration))?Math.floor(a.duration*1000):0;"
-        + "NB.update(m.title||'',m.artist||'',art,ms.playbackState==='playing',pos,dur);"
+        + "var ap=!!(c&&a&&(c.src==='au'||c.aud));"
+        + "var playing=ap?!a.paused:((typeof wantPlay!=='undefined')?!!wantPlay:(!!ms&&ms.playbackState==='playing'));"
+        + "var pos=(ap&&isFinite(a.currentTime))?Math.floor(a.currentTime*1000):0;"
+        + "var dur=(ap&&isFinite(a.duration))?Math.floor(a.duration*1000):0;"
+        + "NB.update(title,artist||'',art,playing,pos,dur);"
         + "}catch(e){if(!window.__nbe){window.__nbe=1;NB.err(String(e))}}},1000)})();";
 
     static MainActivity inst;
@@ -43,7 +48,7 @@ public class MainActivity extends Activity {
     }
 
     void toast(final String m) { runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
-    boolean firstUpdate = true;
+    boolean firstUpdate = true, hookToast = false;
 
     class Bridge {
         @JavascriptInterface
@@ -87,6 +92,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 v.evaluateJavascript(HOOK, null);
+                if (!hookToast) { hookToast = true; toast("Hook terpasang"); }
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
