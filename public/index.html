@@ -522,8 +522,23 @@ window.onYouTubeIframeAPIReady=()=>{
   }});
 };
 function play(key,i){queue=[...(L[key]||[])];qi=i;load()}
+let filling=false;
+async function refill(){
+  if(filling||!cur||queue.length-qi-1>=6)return;
+  filling=true;
+  try{
+    const seeds=[queue[queue.length-1],cur].filter(x=>x&&x.src!=="au"&&x.id);
+    for(const sd of seeds){
+      const r=await api("/api/radio/"+encodeURIComponent(sd.id)+"?q="+encodeURIComponent(((sd.artist||"")+" "+(sd.title||"")).trim()));
+      const have=new Set(queue.map(x=>x.id));
+      const add=(Array.isArray(r)?r:[]).filter(x=>x&&x.id&&!have.has(x.id));
+      if(add.length){queue.push(...add);break}
+    }
+  }catch{}
+  filling=false;
+}
 function load(){
-  const s=queue[qi];if(!s)return;cur=s;s.cnt=0;reg[s.id]=s;
+  const s=queue[qi];if(!s)return;cur=s;s.cnt=0;reg[s.id]=s;refill();
   $("#mini").classList.add("show");
   $("#mc").src=s.cover||"";$("#npc").src=(s.cover||"").replace("w300-h300","w600-h600");$("#mt").textContent=$("#nt").textContent=s.title;$("#ma").textContent=$("#na").textContent=s.artist;
   $("#mh").dataset.id=$("#nh").dataset.id=s.id;refreshHearts();hl();
