@@ -25,7 +25,10 @@ public class MainActivity extends Activity {
         "(function(){if(window.__nb)return;window.__nb=1;setInterval(function(){try{"
         + "var ms=navigator.mediaSession,m=ms&&ms.metadata;if(!m)return;"
         + "var art=(m.artwork&&m.artwork.length)?m.artwork[0].src:'';"
-        + "NB.update(m.title||'',m.artist||'',art,ms.playbackState==='playing');"
+        + "var a=(typeof au!=='undefined')?au:null;"
+        + "var pos=(a&&isFinite(a.currentTime))?Math.floor(a.currentTime*1000):0;"
+        + "var dur=(a&&isFinite(a.duration))?Math.floor(a.duration*1000):0;"
+        + "NB.update(m.title||'',m.artist||'',art,ms.playbackState==='playing',pos,dur);"
         + "}catch(e){if(!window.__nbe){window.__nbe=1;NB.err(String(e))}}},1000)})();";
 
     static MainActivity inst;
@@ -47,14 +50,15 @@ public class MainActivity extends Activity {
         public void err(String e) { toast("Hook error: " + e); }
 
         @JavascriptInterface
-        public void update(final String t, final String a, final String u, final boolean p) {
+        public void update(final String t, final String a, final String u, final boolean p, final double pos, final double dur) {
             if (firstUpdate) { firstUpdate = false; toast("Hook aktif: " + t + " | playing=" + p); }
             final MediaService s = MediaService.inst;
-            if (s != null) { s.main.post(() -> s.apply(t, a, u, p)); return; }
+            if (s != null) { s.main.post(() -> s.apply(t, a, u, p, (long) pos, (long) dur)); return; }
             if (!p) return;
             try {
                 Intent i = new Intent(MainActivity.this, MediaService.class).setAction("update")
-                    .putExtra("t", t).putExtra("a", a).putExtra("u", u).putExtra("p", p);
+                    .putExtra("t", t).putExtra("a", a).putExtra("u", u).putExtra("p", p)
+                    .putExtra("pos", (long) pos).putExtra("dur", (long) dur);
                 startForegroundService(i);
             } catch (Throwable e) { toast("Gagal start service: " + e); }
         }

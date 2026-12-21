@@ -14,6 +14,7 @@ import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -35,6 +36,7 @@ public class MediaService extends Service {
     String title = "Nocturne", artist = "", artUrl = "";
     Bitmap art;
     boolean playing = false, fg = false;
+    long position = 0, duration = 0;
 
     @Override
     public void onCreate() {
@@ -48,6 +50,14 @@ public class MediaService extends Service {
             @Override public void onPause() { MainActivity.js("document.getElementById('pp2').click()"); }
             @Override public void onSkipToNext() { MainActivity.js("document.querySelector('[data-act=next]').click()"); }
             @Override public void onSkipToPrevious() { MainActivity.js("document.querySelector('[data-act=prev]').click()"); }
+            @Override public void onSeekTo(long pos) {
+                position = pos;
+                MainActivity.js("if(typeof au!=='undefined')au.currentTime=" + (pos / 1000.0));
+                setState();
+            }
+            @Override public void onCustomAction(String action, Bundle extras) {
+                if ("heart".equals(action)) MainActivity.js("document.querySelector('[data-act=heart]').click()");
+            }
         });
         session.setActive(true);
         PowerManager pm = getSystemService(PowerManager.class);
@@ -61,7 +71,8 @@ public class MediaService extends Service {
         switch (i.getAction()) {
             case "update":
                 startFg(build());
-                apply(i.getStringExtra("t"), i.getStringExtra("a"), i.getStringExtra("u"), i.getBooleanExtra("p", true));
+                apply(i.getStringExtra("t"), i.getStringExtra("a"), i.getStringExtra("u"), i.getBooleanExtra("p", true),
+                    i.getLongExtra("pos", 0), i.getLongExtra("dur", 0));
                 break;
             case "pp": MainActivity.js("document.getElementById('pp2').click()"); break;
             case "next": MainActivity.js("document.querySelector('[data-act=next]').click()"); break;
@@ -79,15 +90,19 @@ public class MediaService extends Service {
         fg = true;
     }
 
-    void apply(String t, String a, String u, boolean p) {
+    void apply(String t, String a, String u, boolean p, long pos, long dur) {
         if (t == null) t = "";
         if (a == null) a = "";
         if (u == null) u = "";
+        String nt = t.isEmpty() ? "Nocturne" : t;
         boolean newArt = !u.equals(artUrl);
-        if (t.equals(title) && a.equals(artist) && p == playing && !newArt) return;
-        title = t.isEmpty() ? "Nocturne" : t;
+        boolean meta = !nt.equals(title) || !a.equals(artist) || newArt || dur != duration;
+        boolean stateChanged = p != playing;
+        title = nt;
         artist = a;
         playing = p;
+        position = pos;
+        duration = dur;
         if (newArt) {
             artUrl = u;
             art = null;
@@ -95,8 +110,8 @@ public class MediaService extends Service {
         }
         if (playing && !wl.isHeld()) wl.acquire(6 * 60 * 60 * 1000L);
         if (!playing && wl.isHeld()) wl.release();
-        setMeta();
-        show();
+        if (meta) setMeta(); else setState();
+        if (meta || stateChanged) show();
     }
 
     void loadArt(final String u) {
@@ -116,13 +131,18 @@ public class MediaService extends Service {
         MediaMetadata.Builder mb = new MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, artist);
+        if (duration > 0) mb.putLong(MediaMetadata.METADATA_KEY_DURATION, duration);
         if (art != null) mb.putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, art);
         session.setMetadata(mb.build());
+        setState();
+    }
+
+    void setState() {
         session.setPlaybackState(new PlaybackState.Builder()
             .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
-                | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
-            .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
-                PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
+                | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_SEEK_TO)
+            .addCustomAction("heart", "Suka", R.drawable.ic_heart)
+            .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, position, playing ? 1f : 0f)
             .build());
     }
 
