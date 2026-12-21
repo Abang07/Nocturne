@@ -521,25 +521,47 @@ window.onYouTubeIframeAPIReady=()=>{
     onError:()=>{if(cur&&playing!==cur.id){playing=cur.id;player.loadVideoById(cur.id)}else next()}
   }});
 };
+let anchor=null;
 function play(key,i){
   const all=L[key]||[],s=all[i];
-  if(s&&s.src!=="au"){queue=[s];qi=0}else{queue=[...all];qi=i}
+  if(s&&s.src!=="au"){queue=[s];qi=0;anchor=s}else{queue=[...all];qi=i;anchor=null}
   load();
 }
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mainArtist=a=>String(a||"").split(",")[0].trim();
 let fillP=null;
 function refill(){
   if(fillP)return fillP;
   if(!cur||queue.length-qi-1>=6)return Promise.resolve();
   fillP=(async()=>{
     try{
-      const pool=[...new Set(queue.slice(Math.max(0,queue.length-4)).concat(cur))].filter(x=>x&&x.src!=="au"&&x.id);
-      for(const sd of shuf(pool).slice(0,3)){
-        const r=await api("/api/radio/"+encodeURIComponent(sd.id)+"?q="+encodeURIComponent(((sd.artist||"")+" "+(sd.title||"")).trim()));
-        const have=new Set(queue.map(x=>x.id));
-        const add=shuf((Array.isArray(r)?r:[]).filter(x=>x&&x.id&&!have.has(x.id)));
-        if(add.length){queue.push(...add);break}
+      const base=(anchor&&anchor.src!=="au"?anchor:cur);
+      if(!base||base.src==="au")return;
+      const have=new Set(queue.map(x=>x.id));
+      const art=mainArtist(base.artist),low=art.toLowerCase();
+      const okSong=x=>x&&x.id&&x.src!=="au"&&!have.has(x.id)&&(!x.duration||x.duration<600);
+      let same=[],rel=[];
+      if(art){
+        try{
+          const r=await api("/api/search?q="+encodeURIComponent(art));
+          same=shuf((Array.isArray(r)?r:[]).filter(x=>okSong(x)&&String(x.artist||"").toLowerCase().includes(low)));
+        }catch{}
       }
+      const seeds=[base,...shuf(queue.slice(-4).concat(cur).filter(x=>x&&x.src!=="au"&&x.id))];
+      for(const sd of seeds.slice(0,3)){
+        try{
+          const r=await api("/api/radio/"+encodeURIComponent(sd.id)+"?q="+encodeURIComponent(((sd.artist||"")+" "+(sd.title||"")).trim()));
+          const ids=new Set(same.map(x=>x.id));
+          rel=shuf((Array.isArray(r)?r:[]).filter(x=>okSong(x)&&!ids.has(x.id)));
+        }catch{}
+        if(rel.length)break;
+      }
+      const out=[];
+      while(same.length||rel.length){
+        for(let k=0;k<3&&same.length;k++)out.push(same.shift());
+        if(rel.length)out.push(rel.shift());
+      }
+      if(out.length)queue.push(...out);
     }catch{}
   })().finally(()=>{fillP=null});
   return fillP;
