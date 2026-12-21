@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Musik</title>
-<link rel="icon" href="https://qu.ax/rc7vp">
+<link rel="icon" href="/logo.png">
 <style>
 :root{--bg:#fff;--card:#f2f2f7;--tx:#000;--sub:#8e8e93;--sep:rgba(60,60,67,.18);--acc:#fa2d48;--fill:rgba(120,120,128,.14);--bar:rgba(249,249,249,.85);--sh:0 8px 24px rgba(0,0,0,.14)}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#fff;--sep:rgba(84,84,88,.55);--fill:rgba(120,120,128,.3);--bar:rgba(30,30,32,.85);--sh:0 8px 24px rgba(0,0,0,.6)}.seg button.on{background:#636366!important}}
@@ -253,7 +253,7 @@ nav button.on{background:rgba(255,255,255,.14);color:var(--acc)}
 .aclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:38px;height:38px;border-radius:50%;background:var(--fill);display:grid;place-items:center}
 .aclose svg{width:18px;height:18px}
 .alogo{width:88px;height:88px;border-radius:26px;background:linear-gradient(135deg,#ff375f,#bf5af2);display:grid;place-items:center;box-shadow:0 14px 40px rgba(255,55,95,.4);margin-bottom:22px}
-.alogo{overflow:hidden}.alogo img{width:100%;height:100%;object-fit:cover;display:block}
+.alogo{overflow:hidden;background:#000}.alogo img{width:100%;height:100%;object-fit:cover;display:block}
 #auth h1{font-size:30px;text-align:center}
 .asub{color:var(--sub);text-align:center;font-size:15px;line-height:1.45;margin:8px 0 26px;max-width:290px}
 .aseg{display:flex;width:100%;max-width:380px;background:var(--fill);border-radius:14px;padding:3px;margin-bottom:18px}
@@ -384,7 +384,7 @@ function askName(title,def,cb){okCb=cb;sheet(`<h3>${title}</h3><input id="nm" ma
 let mode="login";
 function loginSheet(m){
   mode=m||mode;const r=mode==="register",a=$("#auth");
-  a.innerHTML=`<button class="aclose" data-act="aclose">${I.x}</button><div class="alogo"><img src="https://qu.ax/rc7vp" alt="Logo"></div><h1>${r?"Buat akun baru":"Selamat datang"}</h1><p class="asub">${r?"Daftar gratis buat nyimpen favorit, bikin playlist, dan jaga streak kamu.":"Masuk buat lanjut dengerin, nyimpen favorit, dan jaga streak kamu."}</p>
+  a.innerHTML=`<button class="aclose" data-act="aclose">${I.x}</button><div class="alogo"><img src="/logo.png" alt="Logo" onerror="this.onerror=null;this.src=&quot;https://qu.ax/rc7vp&quot;"></div><h1>${r?"Buat akun baru":"Selamat datang"}</h1><p class="asub">${r?"Daftar gratis buat nyimpen favorit, bikin playlist, dan jaga streak kamu.":"Masuk buat lanjut dengerin, nyimpen favorit, dan jaga streak kamu."}</p>
   <div class="aseg"><button class="${r?"":"on"}" data-act="amode" data-m="login">Masuk</button><button class="${r?"on":""}" data-act="amode" data-m="register">Daftar</button></div>
   <label class="afield">${I.user}<input id="u" placeholder="Username" autocapitalize="none" autocomplete="username" maxlength="20"></label>
   ${r?'<div class="ahint">3-20 karakter: huruf, angka, atau _</div>':""}

@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    paths: ["android/**", ".github/workflows/apk.yml"]
+    paths: ["android/**", ".github/workflows/apk.yml", "logo.png"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 -m pip install --break-system-packages pillow || python3 -m pip install pillow
           UA="Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"
-          curl -sSL -A "$UA" -o logo.img "https://qu.ax/rc7vp" || true
+          if [ -f logo.png ]; then cp logo.png logo.img; else curl -sSL -A "$UA" -o logo.img "https://qu.ax/rc7vp" || true; fi
           python3 - <<'PY'
           import re, subprocess, sys
           from PIL import Image
