@@ -18,10 +18,29 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Ganti logo dari link
+        continue-on-error: true
         run: |
-          pip install pillow
-          curl -fsSL -A "Mozilla/5.0" -o logo.img "https://qu.ax/rc7vp"
-          python ganti_logo.py logo.img
+          python3 -m pip install --break-system-packages pillow || python3 -m pip install pillow
+          UA="Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"
+          curl -sSL -A "$UA" -o logo.img "https://qu.ax/rc7vp" || true
+          python3 - <<'PY'
+          import re, subprocess, sys
+          from PIL import Image
+          def ok(f):
+              try:
+                  Image.open(f).verify(); return True
+              except Exception:
+                  return False
+          if not ok("logo.img"):
+              html = open("logo.img", "rb").read().decode("utf-8", "ignore")
+              m = re.search(r'og:image"[^>]*content="([^"]+)"', html) or re.search(r'(https?://[^"\' ]+\.(?:png|jpe?g|webp|gif))', html)
+              if m:
+                  subprocess.run(["curl", "-sSL", "-o", "logo.img", m.group(1)])
+          if not ok("logo.img"):
+              print("Link bukan gambar / gagal diunduh, ikon lama dipakai")
+              sys.exit(1)
+          PY
+          python3 ganti_logo.py logo.img
       - name: Build
         working-directory: android
         run: gradle assembleDebug --no-daemon
