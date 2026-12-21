@@ -18,6 +18,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.widget.Toast;
 
 import java.io.InputStream;
 import java.net.URL;
@@ -56,6 +57,7 @@ public class MediaService extends Service {
     @Override
     public int onStartCommand(Intent i, int flags, int startId) {
         if (i == null || i.getAction() == null) return START_NOT_STICKY;
+        try {
         switch (i.getAction()) {
             case "update":
                 startFg(build());
@@ -64,6 +66,9 @@ public class MediaService extends Service {
             case "pp": MainActivity.js("document.getElementById('pp2').click()"); break;
             case "next": MainActivity.js("document.querySelector('[data-act=next]').click()"); break;
             case "prev": MainActivity.js("document.querySelector('[data-act=prev]').click()"); break;
+        }
+        } catch (final Throwable e) {
+            main.post(() -> Toast.makeText(MediaService.this, "Service error: " + e, Toast.LENGTH_LONG).show());
         }
         return START_NOT_STICKY;
     }

@@ -17,6 +17,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
+import android.widget.Toast;
 
 public class MainActivity extends Activity {
     static final String DEFAULT_URL = "https://heat-quotes-tabs-hong.trycloudflare.com";
@@ -25,7 +26,7 @@ public class MainActivity extends Activity {
         + "var ms=navigator.mediaSession,m=ms&&ms.metadata;if(!m)return;"
         + "var art=(m.artwork&&m.artwork.length)?m.artwork[0].src:'';"
         + "NB.update(m.title||'',m.artist||'',art,ms.playbackState==='playing');"
-        + "}catch(e){}},1000)})();";
+        + "}catch(e){if(!window.__nbe){window.__nbe=1;NB.err(String(e))}}},1000)})();";
 
     static MainActivity inst;
     WebView web;
@@ -38,9 +39,16 @@ public class MainActivity extends Activity {
         a.web.post(() -> a.web.evaluateJavascript(code, null));
     }
 
+    void toast(final String m) { runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
+    boolean firstUpdate = true;
+
     class Bridge {
         @JavascriptInterface
+        public void err(String e) { toast("Hook error: " + e); }
+
+        @JavascriptInterface
         public void update(final String t, final String a, final String u, final boolean p) {
+            if (firstUpdate) { firstUpdate = false; toast("Hook aktif: " + t + " | playing=" + p); }
             final MediaService s = MediaService.inst;
             if (s != null) { s.main.post(() -> s.apply(t, a, u, p)); return; }
             if (!p) return;
@@ -48,7 +56,7 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(MainActivity.this, MediaService.class).setAction("update")
                     .putExtra("t", t).putExtra("a", a).putExtra("u", u).putExtra("p", p);
                 startForegroundService(i);
-            } catch (Exception ignored) { }
+            } catch (Throwable e) { toast("Gagal start service: " + e); }
         }
     }
 
