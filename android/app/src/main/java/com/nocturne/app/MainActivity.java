@@ -2,11 +2,14 @@ package com.nocturne.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.KeyEvent;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -17,14 +20,46 @@ import android.widget.EditText;
 
 public class MainActivity extends Activity {
     static final String DEFAULT_URL = "https://heat-quotes-tabs-hong.trycloudflare.com";
+    static final String HOOK =
+        "(function(){if(window.__nb)return;window.__nb=1;setInterval(function(){try{"
+        + "var ms=navigator.mediaSession,m=ms&&ms.metadata;if(!m)return;"
+        + "var art=(m.artwork&&m.artwork.length)?m.artwork[0].src:'';"
+        + "NB.update(m.title||'',m.artist||'',art,ms.playbackState==='playing');"
+        + "}catch(e){}},1000)})();";
+
+    static MainActivity inst;
     WebView web;
     SharedPreferences prefs;
     boolean dialogOpen = false;
 
+    static void js(final String code) {
+        final MainActivity a = inst;
+        if (a == null || a.web == null) return;
+        a.web.post(() -> a.web.evaluateJavascript(code, null));
+    }
+
+    class Bridge {
+        @JavascriptInterface
+        public void update(final String t, final String a, final String u, final boolean p) {
+            final MediaService s = MediaService.inst;
+            if (s != null) { s.main.post(() -> s.apply(t, a, u, p)); return; }
+            if (!p) return;
+            try {
+                Intent i = new Intent(MainActivity.this, MediaService.class).setAction("update")
+                    .putExtra("t", t).putExtra("a", a).putExtra("u", u).putExtra("p", p);
+                startForegroundService(i);
+            } catch (Exception ignored) { }
+        }
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        inst = this;
         prefs = getSharedPreferences("nocturne", MODE_PRIVATE);
+        if (Build.VERSION.SDK_INT >= 33)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0b0d17"));
         setContentView(web);
@@ -34,15 +69,21 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web.addJavascriptInterface(new Bridge(), "NB");
 
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                v.evaluateJavascript(HOOK, null);
+            }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) askUrl("Tidak bisa terhubung ke server.");
             }
             @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
-                if (r.isForMainFrame() && e.getStatusCode() >= 500) askUrl("Server tidak merespons (kode " + e.getStatusCode() + "). Alamat mungkin sudah berganti.");
+                if (r.isForMainFrame() && e.getStatusCode() >= 500)
+                    askUrl("Server tidak merespons (kode " + e.getStatusCode() + "). Alamat mungkin sudah berganti.");
             }
         });
         web.loadUrl(prefs.getString("url", DEFAULT_URL));
@@ -72,7 +113,17 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int code, KeyEvent e) {
-        if (code == KeyEvent.KEYCODE_BACK && web.canGoBack()) { web.goBack(); return true; }
+        if (code == KeyEvent.KEYCODE_BACK) {
+            if (web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+            return true;
+        }
         return super.onKeyDown(code, e);
+    }
+
+    @Override
+    protected void onDestroy() {
+        inst = null;
+        stopService(new Intent(this, MediaService.class));
+        super.onDestroy();
     }
 }
