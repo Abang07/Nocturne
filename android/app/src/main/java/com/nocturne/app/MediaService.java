@@ -79,7 +79,7 @@ public class MediaService extends Service {
             case "prev": MainActivity.js("document.querySelector('[data-act=prev]').click()"); break;
         }
         } catch (final Throwable e) {
-            main.post(() -> Toast.makeText(MediaService.this, "Service error: " + e, Toast.LENGTH_LONG).show());
+            /* abaikan */
         }
         return START_NOT_STICKY;
     }

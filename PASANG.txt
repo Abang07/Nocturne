@@ -1,0 +1,20 @@
+ISI ZIP INI = seluruh proyek Nocturne (aplikasi Android + server + halaman).
+
+PASANG (Termux, di folder repo ~/nocturne):
+  cd ~/nocturne
+  unzip -o ~/storage/downloads/nocturne-semua.zip
+  git add -A
+  git commit -m "versi terbaru"
+  git push
+
+APK: tunggu build hijau di GitHub > Actions, ambil Nocturne.apk di Releases (nomor terbesar).
+
+VPS (Termius):
+  cd ~/Nocturne
+  git checkout lib/app.mjs
+  git pull
+  pm2 restart nocturne        (JANGAN restart "tunnel")
+
+GANTI LOGO (opsional, sebelum git add):
+  pkg install python python-pillow
+  python ganti_logo.py ~/storage/downloads/logo.png

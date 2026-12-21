@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         a.web.post(() -> a.web.evaluateJavascript(code, null));
     }
 
-    void toast(final String m) { runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
+    void toast(final String m) { /* pesan diagnostik dimatikan */ }
     boolean firstUpdate = true, hookToast = false;
 
     class Bridge {
