@@ -17,6 +17,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      - name: Ganti logo dari link
+        run: |
+          pip install pillow
+          curl -fsSL -A "Mozilla/5.0" -o logo.img "https://qu.ax/rc7vp"
+          python ganti_logo.py logo.img
       - name: Build
         working-directory: android
         run: gradle assembleDebug --no-daemon
