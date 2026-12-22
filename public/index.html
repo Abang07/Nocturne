@@ -371,6 +371,8 @@ html[data-theme] #vseg button.on{background:none!important;color:var(--bg)!impor
 .vid.photo{width:min(64vw,280px)!important;max-width:none!important;overflow:visible;background:none;box-shadow:none;border-radius:0;transform:translateX(-8%);margin-bottom:30px}
 .vid.photo #npc{border-radius:20px;box-shadow:0 22px 55px rgba(0,0,0,.6)}
 #disc{display:none}
+.vid:not(.photo) iframe{transform:scale(1.4);transform-origin:center}
+#npc{transition:opacity .5s}
 .vid.photo #disc{display:block;position:absolute;z-index:1;top:4%;width:92%;aspect-ratio:1;right:-14%;border-radius:50%;
  background:radial-gradient(circle,transparent 0 17%,#000 17.5% 18%,transparent 18.5%),repeating-radial-gradient(circle,#2c2c31 0 1.5px,#151517 1.5px 3.5px);
  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 2px #3d3d44;transition:right .8s cubic-bezier(.3,.8,.3,1);animation:nspin 5s linear infinite;animation-play-state:paused}
@@ -1067,7 +1069,7 @@ let shufOn=false,repMode=0,origQueue=null,vtmr=0;
 function vcover(st){
   const v=$("#vid");if(!v)return;clearTimeout(vtmr);
   if(vmode!=="video"){v.classList.remove("vload");return}
-  if(st===1)vtmr=setTimeout(()=>{if(vmode==="video")v.classList.remove("vload")},5500);
+  if(st===1)vtmr=setTimeout(()=>{if(vmode==="video")v.classList.remove("vload")},1000);
   else v.classList.add("vload");
 }
 function shufUI(){const b=$("#shufb");if(b)b.classList.toggle("on",shufOn);const r=$("#repb");if(r){r.classList.toggle("on",repMode>0);const i=repMode===2?"r1":"r";if(r.dataset.ic!==i){r.dataset.ic=i;r.firstElementChild.innerHTML=repMode===2?I.repeat1:I.repeat}}}

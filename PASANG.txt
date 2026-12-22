@@ -42,3 +42,7 @@ v1.4:
 - Foto/Video di tengah (pil geser), dialog hapus playlist dalam aplikasi.
 - Jeda otomatis saat aplikasi lain bersuara (status WhatsApp, telepon, video), lanjut sendiri setelah selesai.
 - Foto: piringan hitam berputar di samping sampul (keluar saat lagu diputar).
+
+== v1.6 ==
+- Hapus jeda-otomatis buatan sendiri (bikin lagu berhenti sendiri); pakai bawaan WebView.
+- Mode Video: gambar bergerak tampil lebih cepat, bar judul/logo YouTube terpotong.
