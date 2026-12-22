@@ -160,6 +160,11 @@ public class MainActivity extends Activity {
         public void retry() { runOnUiThread(() -> { offlineShown = false; triedCache = false; web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); web.loadUrl(prefs.getString("url", DEFAULT_URL)); }); }
 
         @JavascriptInterface
+        public void chat(final String who, final String text, final String code) {
+            if (visible) return; // saat aplikasi terbuka, pesan tampil di dalam aplikasi
+            runOnUiThread(() -> notifyChat(who, text, code));
+        }
+        @JavascriptInterface
         public void update(final String t, final String a, final String u, final boolean p, final double pos, final double dur) {
             if (firstUpdate) { firstUpdate = false; toast("Hook aktif: " + t + " | playing=" + p); }
             final MediaService s = MediaService.inst;
@@ -172,6 +177,49 @@ public class MainActivity extends Activity {
                 startForegroundService(i);
             } catch (Throwable e) { toast("Gagal start service: " + e); }
         }
+    }
+
+    static boolean visible = false;
+    final java.util.ArrayList<String> chatLines = new java.util.ArrayList<>();
+
+    void notifyChat(String who, String text, String code) {
+        try {
+            android.app.NotificationManager nm = getSystemService(android.app.NotificationManager.class);
+            if (Build.VERSION.SDK_INT >= 26)
+                nm.createNotificationChannel(new android.app.NotificationChannel("nocturne_chat", "Chat room", android.app.NotificationManager.IMPORTANCE_HIGH));
+            chatLines.add(who + ": " + text);
+            while (chatLines.size() > 6) chatLines.remove(0);
+            Intent open = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            android.app.PendingIntent pi = android.app.PendingIntent.getActivity(this, 5, open,
+                android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT);
+            android.app.Notification.InboxStyle st = new android.app.Notification.InboxStyle();
+            for (String l : chatLines) st.addLine(l);
+            android.app.Notification n = new android.app.Notification.Builder(this, "nocturne_chat")
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle("Chat room " + code)
+                .setContentText(who + ": " + text)
+                .setStyle(st)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setCategory(android.app.Notification.CATEGORY_MESSAGE)
+                .setDefaults(android.app.Notification.DEFAULT_ALL)
+                .build();
+            nm.notify(88, n);
+        } catch (Throwable e) { /* abaikan */ }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        visible = true;
+        chatLines.clear();
+        try { getSystemService(android.app.NotificationManager.class).cancel(88); } catch (Throwable e) { }
+    }
+
+    @Override
+    protected void onPause() {
+        visible = false;
+        super.onPause();
     }
 
     @Override

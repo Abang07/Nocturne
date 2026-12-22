@@ -60,3 +60,7 @@ v1.4:
 - Room pakai polling (Cloudflare quick tunnel tidak mendukung SSE): anggota terdeteksi, nama muncul, lagu bisa diputar.
 - Chat sesama anggota room (tombol Chat di menu room).
 - Dengar Bareng wajib punya akun (daftar/masuk dulu); nama anggota = username.
+
+== v1.9 ==
+- Notifikasi chat room muncul di bar atas HP saat aplikasi ditutup/di latar (perlu APK baru).
+- Foto profil di Pengaturan tidak lagi meluber.

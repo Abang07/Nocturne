@@ -388,6 +388,7 @@ html[data-theme] #vseg button.on{background:none!important;color:var(--bg)!impor
 .cm small{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
 .cm.me{align-self:flex-end;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px}.cm.me small{color:#ffffffb3}
 .cin{display:flex;gap:8px;align-items:center}.cin input{flex:1 1 auto!important;width:auto!important;min-width:0;margin:0!important}.cin .btn{flex:none!important;width:auto!important;margin:0!important;padding:0 20px;height:44px}
+.mem i{overflow:hidden}.mem i img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 </style>
 </head>
 <body>
@@ -1038,8 +1039,10 @@ async function roomPoll(rm){
     if(r.chat&&r.chat.length){
       const fresh=r.chat.filter(m=>m.id>rm.cseq);
       if(fresh.length){rm.chat.push(...fresh);rm.cseq=fresh[fresh.length-1].id;
-        if(rm.joined&&$("#chl"))chatPaint();
-        else if(rm.joined){const o=fresh.filter(m=>m.cid!==cid);if(o.length){rm.unread+=o.length;toast(o[o.length-1].name+": "+o[o.length-1].text.slice(0,40))}}
+        if(rm.joined){const o=fresh.filter(m=>m.cid!==cid);
+          o.forEach(m=>{try{if(window.NB&&NB.chat)NB.chat(m.name,m.text,rm.code)}catch{}});
+          if($("#chl"))chatPaint();
+          else if(o.length){rm.unread+=o.length;toast(o[o.length-1].name+": "+o[o.length-1].text.slice(0,40))}}
       }
     }
     const first=!rm.joined;rm.joined=true;
