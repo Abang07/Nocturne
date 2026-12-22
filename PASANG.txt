@@ -37,3 +37,8 @@ v1.4:
   - Notifikasi: tombol Suka (hati) dan Acak berfungsi.
   - Bagikan playlist: buka playlist > Bagikan > kirim kodenya. Teman: Koleksi > tombol + > Impor dari kode playlist.
   - Dengar Bareng: undangan sekarang cuma kode room (tanpa link).
+
+== v1.5 ==
+- Foto/Video di tengah (pil geser), dialog hapus playlist dalam aplikasi.
+- Jeda otomatis saat aplikasi lain bersuara (status WhatsApp, telepon, video), lanjut sendiri setelah selesai.
+- Foto: piringan hitam berputar di samping sampul (keluar saat lagu diputar).

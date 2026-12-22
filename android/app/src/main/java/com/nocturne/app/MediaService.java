@@ -10,6 +10,9 @@ import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Icon;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -38,12 +41,62 @@ public class MediaService extends Service {
     boolean playing = false, fg = false;
     long position = 0, duration = 0;
     boolean liked = false, shuf = false;
+    AudioManager am;
+    AudioFocusRequest focusReq;
+    boolean hasFocus = false, pausedByFocus = false;
+
+    final AudioManager.OnAudioFocusChangeListener focusL = ch -> {
+        switch (ch) {
+            case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
+            case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK:
+                // aplikasi lain (mis. status WhatsApp) mulai bersuara: jeda dulu
+                if (playing) {
+                    pausedByFocus = true;
+                    MainActivity.js("document.getElementById('pp2').click()");
+                }
+                break;
+            case AudioManager.AUDIOFOCUS_GAIN:
+                // aplikasi lain selesai: lanjutkan otomatis
+                if (pausedByFocus) {
+                    pausedByFocus = false;
+                    MainActivity.js("document.getElementById('pp2').click()");
+                }
+                break;
+            case AudioManager.AUDIOFOCUS_LOSS:
+                // diambil permanen (mis. buka pemutar lain): jeda, tidak lanjut sendiri
+                hasFocus = false;
+                pausedByFocus = false;
+                if (playing) MainActivity.js("document.getElementById('pp2').click()");
+                break;
+        }
+    };
+
+    void getFocus() {
+        if (hasFocus || am == null) return;
+        try {
+            if (focusReq == null) {
+                focusReq = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                    .setOnAudioFocusChangeListener(focusL, main)
+                    .build();
+            }
+            hasFocus = am.requestAudioFocus(focusReq) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+        } catch (Throwable e) { /* abaikan */ }
+    }
+
+    void dropFocus() {
+        try { if (am != null && focusReq != null) am.abandonAudioFocusRequest(focusReq); } catch (Throwable e) { }
+        hasFocus = false;
+    }
 
     @Override
     public void onCreate() {
         super.onCreate();
         inst = this;
         nm = getSystemService(NotificationManager.class);
+        am = getSystemService(AudioManager.class);
         nm.createNotificationChannel(new NotificationChannel(CH, "Pemutar musik", NotificationManager.IMPORTANCE_LOW));
         session = new MediaSession(this, "Nocturne");
         session.setCallback(new MediaSession.Callback() {
@@ -110,6 +163,8 @@ public class MediaService extends Service {
             art = null;
             if (u.startsWith("http")) loadArt(u);
         }
+        if (playing) { pausedByFocus = false; getFocus(); }
+        else if (!pausedByFocus) dropFocus();
         if (playing && !wl.isHeld()) wl.acquire(6 * 60 * 60 * 1000L);
         if (!playing && wl.isHeld()) wl.release();
         if (meta) setMeta(); else setState();
@@ -198,6 +253,7 @@ public class MediaService extends Service {
     @Override
     public void onDestroy() {
         inst = null;
+        dropFocus();
         if (wl != null && wl.isHeld()) wl.release();
         if (session != null) session.release();
         nm.cancel(ID);
