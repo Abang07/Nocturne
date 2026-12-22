@@ -382,6 +382,7 @@ html[data-theme] #vseg button.on{background:none!important;color:var(--bg)!impor
 .vid.photo.spin #disc{right:-30%;animation-play-state:running}
 @keyframes nspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.vid.photo #disc{animation:none}}
+#mc{background:var(--card)}
 </style>
 </head>
 <body>
@@ -674,7 +675,9 @@ function refill(){
 function load(){
   const s=queue[qi];if(!s)return;cur=s;s.cnt=0;reg[s.id]=s;refill();
   $("#mini").classList.add("show");
-  $("#mc").src=s.cover||"";$("#npc").src=(s.cover||"").replace("w300-h300","w600-h600");$("#dlab").src=s.cover||"";$("#mt").textContent=$("#nt").textContent=s.title;$("#ma").textContent=$("#na").textContent=s.artist;
+  {const cv=s.cover||((s.id&&s.src!=="au"&&!s.local&&/^[\w-]{11}$/.test(s.id))?"https://i.ytimg.com/vi/"+s.id+"/mqdefault.jpg":"");
+  ["#mc","#npc","#dlab"].forEach(q=>{const e=$(q);e.style.visibility="";delete e.dataset.r;delete e.dataset.o});
+  $("#mc").src=cv;$("#npc").src=cv.replace("w300-h300","w600-h600");$("#dlab").src=cv}$("#mt").textContent=$("#nt").textContent=s.title;$("#ma").textContent=$("#na").textContent=s.artist;
   $("#mh").dataset.id=$("#nh").dataset.id=s.id;refreshHearts();hl();
   loadLyrics(s);setSession(s);wantPlay=true;if(s.src==="au"||(vmode!=="video"&&!s.fb)){ka.pause();startPlay(s);return}ka.play().catch(()=>{});
   if(!ready){pending=true;return}

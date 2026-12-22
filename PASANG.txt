@@ -54,3 +54,4 @@ v1.4:
 
 == v1.8 ==
 - Layanan musik tetap foreground saat dijeda sistem (status WhatsApp), agar tidak dibekukan / "tidak menanggapi".
+- Sampul mini-player kosong: pulihkan tiap lagu baru + cadangan gambar YouTube.
