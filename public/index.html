@@ -483,7 +483,7 @@ async function api(p,o={}){
 }
 let st;function saveLib(){if(!me)return;try{localStorage.setItem("libc",JSON.stringify(lib))}catch{}clearTimeout(st);st=setTimeout(()=>api("/api/library",{method:"PUT",body:lib}).catch(()=>toast("Gagal menyimpan")),300)}
 async function loadLib(){if(me)try{const[l,p]=await Promise.all([api("/api/library"),api("/api/profile")]);lib=l;try{localStorage.setItem("libc",JSON.stringify(l))}catch{}setMe({...me,...p})}catch{}}
-function logout(){me=null;localStorage.removeItem("me");localStorage.removeItem("libc");lib={favorites:[],playlists:[]};render()}
+function logout(){if(typeof roomLeave==="function")try{roomLeave(true)}catch{}me=null;localStorage.removeItem("me");localStorage.removeItem("libc");lib={favorites:[],playlists:[]};render()}
 
 /* ---------- sheet ---------- */
 function sheet(h){$("#sheet").innerHTML='<div class="box">'+h+'</div>';$("#sheet").classList.add("open")}
@@ -1057,7 +1057,7 @@ async function roomJoin(code,name){
   if(!/^[A-Z0-9]{4,8}$/.test(code)){toast("Kode room tidak valid");return false}
   let off=0;
   try{const t0=Date.now(),r=await api("/api/room/"+code);off=r.now-(t0+Date.now())/2}catch{toast("Room tidak ditemukan");return false}
-  roomLeave(true);localStorage.setItem("rname",name);
+  name=(me&&me.username)||name;roomLeave(true);localStorage.setItem("rname",name);
   const rm=room={code,name,chat:[],cseq:0,unread:0,members:[],state:{queue:[],qi:-1,playing:false,pos:0,at:0,rev:0},off,ver:-1,fails:0,joined:false,busy:false,timer:0};
   await roomPoll(rm);
   if(room!==rm)return false;
@@ -1093,6 +1093,7 @@ async function chatSend(){
 }
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cin"){e.preventDefault();chatSend()}});
 function roomSheet(code){
+  if(!room&&!me){sheet(`<h3>Dengar Bareng</h3><p class="shint" style="text-align:center;margin:0 0 6px">Dengerin lagu bareng teman dan chat langsung.<br>Untuk ikut, kamu harus punya akun dulu.</p><button class="btn" data-act="rlogin" data-m="register">Daftar sekarang</button><button class="btn ghost" data-act="rlogin" data-m="login">Sudah punya akun? Masuk</button>`);return}
   if(room){
     sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rchat" style="margin-top:14px">Chat${room.unread?" ("+room.unread+" baru)":""}</button><button class="btn ghost" data-act="rshare">Bagikan kode</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
     return;
@@ -1156,6 +1157,7 @@ function confirmSheet(title,msg,okLabel,cb){
   sheet(`<h3>${esc(title)}</h3><p class="shint" style="text-align:center;margin:0 0 6px">${esc(msg)}</p><button class="opt" data-act="cfok" style="color:#ff453a;justify-content:center;font-weight:600">${esc(okLabel)}</button><button class="opt" data-act="close" style="justify-content:center;border:0">Batal</button>`);
 }
 const ACTS3={
+  rlogin:d=>{closeSheet();loginSheet(d.m||"register")},
   rchat:()=>chatSheet(),rsend:()=>chatSend(),
   cfok:()=>{closeSheet();const f=cfCb;cfCb=null;if(f)f()},
   shuf:toggleShuf,rep:toggleRep,
