@@ -383,6 +383,11 @@ html[data-theme] #vseg button.on{background:none!important;color:var(--bg)!impor
 @keyframes nspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.vid.photo #disc{animation:none}}
 #mc{background:var(--card)}
+.chl{max-height:46vh;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px}
+.cm{align-self:flex-start;max-width:82%;background:var(--card);border-radius:16px 16px 16px 4px;padding:8px 12px;word-break:break-word}
+.cm small{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
+.cm.me{align-self:flex-end;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px}.cm.me small{color:#ffffffb3}
+.cin{display:flex;gap:8px;align-items:center}.cin input{flex:1 1 auto!important;width:auto!important;min-width:0;margin:0!important}.cin .btn{flex:none!important;width:auto!important;margin:0!important;padding:0 20px;height:44px}
 </style>
 </head>
 <body>
@@ -989,13 +994,13 @@ setInterval(dlUI,1000);
 /* ---------- dengar bareng ---------- */
 let room=null;
 const cid=localStorage.getItem("cid")||(()=>{const v=uid()+uid();localStorage.setItem("cid",v);return v})();
-const rname=()=>localStorage.getItem("rname")||(me&&(me.name||me.username))||"";
+const rname=()=>(me&&(me.username||me.name))||localStorage.getItem("rname")||"";
 const srvNow=()=>Date.now()+(room?room.off:0);
 const roomExpected=st=>st.playing?st.pos+Math.max(0,(srvNow()-st.at)/1000):st.pos;
 const roomSong=s=>{const o=slim(s);if(!/^https?:/.test(o.cover||""))o.cover=(dlMeta.find(x=>x.id===s.id)||{}).cover;return o};
 async function roomAct(type,body={}){
   if(!room)return;
-  try{await api("/api/room/"+room.code+"/act",{method:"POST",body:{cid,type,...body}})}catch(e){toast(e.message)}
+  try{await api("/api/room/"+room.code+"/act",{method:"POST",body:{cid,type,...body}});roomPollNow()}catch(e){toast(e.message)}
 }
 const MSG={set:st=>"memutar "+st.queue[st.qi].title,goto:st=>"memutar "+st.queue[st.qi].title,pause:()=>"menjeda lagu",resume:()=>"melanjutkan lagu",seek:()=>"memindah posisi lagu",add:()=>"menambah lagu ke antrean"};
 function roomSeekOnLoad(){
@@ -1017,36 +1022,79 @@ function roomApply(st,by,first,type){
   }
   if(!first&&by&&MSG[type])toast(by+" "+MSG[type](st));
 }
+async function roomPoll(rm){
+  if(room!==rm||rm.busy)return;rm.busy=true;clearTimeout(rm.timer);
+  try{
+    const r=await api("/api/room/"+rm.code+"/poll?cid="+encodeURIComponent(cid)+"&name="+encodeURIComponent(rm.name)+"&v="+rm.ver+"&c="+rm.cseq);
+    if(room!==rm)return;
+    rm.fails=0;
+    const was=rm.members;rm.members=r.members;
+    if(rm.joined){
+      const n=r.members.find(x=>!was.some(y=>y.id===x.id));
+      if(n&&n.id!==cid)toast(n.name+" bergabung");
+      const l=was.find(x=>!r.members.some(y=>y.id===x.id));
+      if(l&&l.id!==cid)toast(l.name+" keluar");
+    }
+    if(r.chat&&r.chat.length){
+      const fresh=r.chat.filter(m=>m.id>rm.cseq);
+      if(fresh.length){rm.chat.push(...fresh);rm.cseq=fresh[fresh.length-1].id;
+        if(rm.joined&&$("#chl"))chatPaint();
+        else if(rm.joined){const o=fresh.filter(m=>m.cid!==cid);if(o.length){rm.unread+=o.length;toast(o[o.length-1].name+": "+o[o.length-1].text.slice(0,40))}}
+      }
+    }
+    const first=!rm.joined;rm.joined=true;
+    if(r.state){rm.ver=r.ver;roomApply(r.state,first?null:r.by,first,r.type)}
+    roomUI();if($("#sheet").classList.contains("open")&&$("#rcode"))roomSheet();
+  }catch(e){
+    if(room!==rm)return;
+    if(/tidak ditemukan/i.test(e.message||"")){room=null;roomUI();toast("Room sudah berakhir");return}
+    if(++rm.fails>=20){room=null;roomUI();toast("Terputus dari room")}
+  }finally{rm.busy=false;if(room===rm)rm.timer=setTimeout(()=>roomPoll(rm),1000)}
+}
+const roomPollNow=()=>{if(room)roomPoll(room)};
 async function roomJoin(code,name){
   code=String(code||"").trim().toUpperCase();name=(name||"").trim()||"Tamu";
   if(!/^[A-Z0-9]{4,8}$/.test(code)){toast("Kode room tidak valid");return false}
   let off=0;
   try{const t0=Date.now(),r=await api("/api/room/"+code);off=r.now-(t0+Date.now())/2}catch{toast("Room tidak ditemukan");return false}
   roomLeave(true);localStorage.setItem("rname",name);
-  const es=new EventSource("/api/room/"+code+"/events?cid="+encodeURIComponent(cid)+"&name="+encodeURIComponent(name));
-  room={code,es,name,members:[],state:{queue:[],qi:-1,playing:false,pos:0,at:0,rev:0},off};
-  es.addEventListener("hello",e=>{const d=JSON.parse(e.data);room.members=d.members;roomApply(d.state,null,true);roomUI()});
-  es.addEventListener("members",e=>{
-    const d=JSON.parse(e.data),was=room.members;room.members=d;
-    if(was.length&&d.length>was.length){const n=d.find(x=>!was.some(y=>y.id===x.id));if(n&&n.id!==cid)toast(n.name+" gabung")}
-    roomUI();if(room&&$("#sheet").classList.contains("open")&&$("#rcode"))roomSheet();
-  });
-  es.addEventListener("state",e=>{const d=JSON.parse(e.data);roomApply(d.state,d.by,false,d.type)});
-  es.onerror=()=>{if(room&&room.es===es&&es.readyState===2){room=null;roomUI();toast("Room sudah berakhir")}};
-  closeSheet();roomUI();toast("Masuk ke room "+code);
+  const rm=room={code,name,chat:[],cseq:0,unread:0,members:[],state:{queue:[],qi:-1,playing:false,pos:0,at:0,rev:0},off,ver:-1,fails:0,joined:false,busy:false,timer:0};
+  await roomPoll(rm);
+  if(room!==rm)return false;
+  closeSheet();roomUI();
+  const others=rm.members.filter(x=>x.id!==cid).map(x=>x.name);
+  toast("Masuk ke room "+code+(others.length?" · ada "+others.join(", "):""));
   return true;
 }
 function roomLeave(silent){
-  if(!room)return;try{room.es.close()}catch{}room=null;roomUI();if(!silent)toast("Keluar dari room");
+  if(!room)return;const rm=room;clearTimeout(rm.timer);room=null;
+  try{fetch("/api/room/"+rm.code+"/leave",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid}),keepalive:true}).catch(()=>{})}catch{}
+  roomUI();if(!silent)toast("Keluar dari room");
 }
 function roomUI(){
-  document.querySelectorAll(".rpill").forEach(b=>{b.style.display=room?"flex":"none";if(room)b.innerHTML=I.users+"<b>"+esc(room.code)+" · "+room.members.length+"</b>"});
+  document.querySelectorAll(".rpill").forEach(b=>{b.style.display=room?"flex":"none";if(room)b.innerHTML=I.users+"<b>"+esc(room.code)+" · "+room.members.length+(room.unread?" · "+room.unread+" chat":"")+"</b>"});
   const n=$("#npr");if(n)n.textContent=room?room.code:"";
   const b=$("#nbr");if(b)b.classList.toggle("on",!!room);
 }
+function chatPaint(){
+  const l=$("#chl");if(!l||!room)return;
+  const near=l.scrollHeight-l.scrollTop-l.clientHeight<80;
+  l.innerHTML=room.chat.length?room.chat.map(m=>`<div class="cm${m.cid===cid?" me":""}"><small>${m.cid===cid?"Kamu":esc(m.name)}</small><span>${esc(m.text)}</span></div>`).join(""):'<p class="empty" style="padding:30px 0">Belum ada pesan.<br>Sapa temanmu dulu!</p>';
+  if(near||!l.dataset.k){l.scrollTop=l.scrollHeight;l.dataset.k=1}
+}
+function chatSheet(){
+  if(!room)return;room.unread=0;roomUI();
+  sheet(`<h3>Chat · ${esc(room.code)}</h3><div class="chl" id="chl"></div><div class="cin"><input id="cin" placeholder="Tulis pesan..." maxlength="300" autocomplete="off"><button class="btn sm" data-act="rsend">Kirim</button></div>`);
+  chatPaint();
+}
+async function chatSend(){
+  const i=$("#cin");if(!i||!room)return;const t=i.value.trim();if(!t)return;i.value="";i.focus();
+  try{await api("/api/room/"+room.code+"/chat",{method:"POST",body:{cid,text:t}});roomPollNow()}catch(e){toast(e.message)}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cin"){e.preventDefault();chatSend()}});
 function roomSheet(code){
   if(room){
-    sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rshare" style="margin-top:14px">Bagikan kode</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
+    sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rchat" style="margin-top:14px">Chat${room.unread?" ("+room.unread+" baru)":""}</button><button class="btn ghost" data-act="rshare">Bagikan kode</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
     return;
   }
   sheet(`<h3>Dengar Bareng</h3><p class="shint" style="text-align:center;margin:0 0 12px">Dengerin lagu yang sama dengan waktu yang sinkron. Buat room, lalu kirim kodenya ke teman.</p><input id="rn" placeholder="Nama kamu" maxlength="30" value="${esc(rname())}"><button class="btn" data-act="rcreate">Buat room baru</button><div class="or">atau gabung pakai kode</div><input id="rc" placeholder="Kode room" maxlength="8" autocapitalize="characters" autocomplete="off" value="${esc(code||"")}"><div class="err" id="err"></div><button class="btn ghost" data-act="rjoin">Gabung</button>`);
@@ -1108,6 +1156,7 @@ function confirmSheet(title,msg,okLabel,cb){
   sheet(`<h3>${esc(title)}</h3><p class="shint" style="text-align:center;margin:0 0 6px">${esc(msg)}</p><button class="opt" data-act="cfok" style="color:#ff453a;justify-content:center;font-weight:600">${esc(okLabel)}</button><button class="opt" data-act="close" style="justify-content:center;border:0">Batal</button>`);
 }
 const ACTS3={
+  rchat:()=>chatSheet(),rsend:()=>chatSend(),
   cfok:()=>{closeSheet();const f=cfCb;cfCb=null;if(f)f()},
   shuf:toggleShuf,rep:toggleRep,
   vmode:d=>{

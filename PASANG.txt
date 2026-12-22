@@ -55,3 +55,7 @@ v1.4:
 == v1.8 ==
 - Layanan musik tetap foreground saat dijeda sistem (status WhatsApp), agar tidak dibekukan / "tidak menanggapi".
 - Sampul mini-player kosong: pulihkan tiap lagu baru + cadangan gambar YouTube.
+
+== Room (tanpa SSE) + chat ==
+- Room pakai polling (Cloudflare quick tunnel tidak mendukung SSE): anggota terdeteksi, nama muncul, lagu bisa diputar.
+- Chat sesama anggota room (tombol Chat di menu room).
