@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <title>Musik</title>
 <link rel="icon" href="/logo.png">
 <style>
@@ -291,6 +291,66 @@ nav button.on{background:rgba(255,255,255,.14);color:var(--acc)}
 .ssrc button.on{background:#636366;color:#fff}
 .shint{font-size:12px;color:var(--sub);margin:-4px 4px 10px}
 .nbar button{min-width:66px}
+
+/* ===== tema, unduhan, dengar bareng ===== */
+:root{--glow:#2b1b3d;--glow2:#3a2150;--line:rgba(255,255,255,.15);--line2:rgba(255,255,255,.28);--hi:rgba(255,255,255,.14);--box:rgba(40,40,44,.82);--inp:rgba(255,255,255,.1);--lyr:rgba(255,255,255,.07);--sbarbg:rgba(0,0,0,.55);--fabbg:rgba(60,60,64,.88);--navbg:rgba(22,22,26,.78);--ring:#3a3a3c;--onfill:#636366}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=amoled]{color-scheme:dark;--bg:#000;--card:#111113;--bar:rgba(16,16,18,.86);--navbg:#0a0a0b}
+html[data-theme=light]{color-scheme:light;--bg:#f2f2f7;--card:#fff;--tx:#111114;--sub:#6e6e73;--sep:rgba(60,60,67,.2);--fill:rgba(120,120,128,.16);--bar:rgba(255,255,255,.84);--sh:0 8px 24px rgba(0,0,0,.12);--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.22);--hi:rgba(0,0,0,.06);--box:rgba(255,255,255,.9);--inp:rgba(120,120,128,.14);--lyr:rgba(0,0,0,.05);--sbarbg:rgba(242,242,247,.8);--fabbg:rgba(255,255,255,.92);--navbg:rgba(255,255,255,.88);--ring:#d1d1d6;--onfill:#fff}
+body{background:radial-gradient(120% 55% at 50% -8%,var(--glow) 0,var(--bg) 62%) no-repeat var(--bg);background-attachment:fixed}
+#np{background:radial-gradient(130% 60% at 50% -5%,var(--glow2) 0,var(--bg) 60%) no-repeat var(--bg)}
+nav,#mini{border-color:var(--line)}
+nav button.on{background:var(--hi)}
+.box{background:var(--box)}
+.box input,.afield{background:var(--inp)}
+.afield{border-color:var(--line)}
+.lyr{background:var(--lyr)}
+.sbarw{background:var(--sbarbg)}
+.sortchip{border-color:var(--line2)}
+.fab{background:var(--fabbg);border-color:var(--line)}
+.pav{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ring)}
+.pav.lit{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #ff9f0a,0 0 30px rgba(255,159,10,.5)}
+.pedit{background:var(--card);border-color:var(--bg)}
+.nbar{background:var(--navbg);border-top-color:var(--line)}
+html[data-theme] .seg button.on,html[data-theme] .ssrc button.on{background:var(--onfill)!important;color:var(--tx)}
+.aseg button.on{background:var(--tx);color:var(--bg)}
+html[data-theme=light] #auth{background:radial-gradient(120% 60% at 50% -5%,var(--glow) 0,var(--bg) 70%)}
+html[data-theme=amoled] #auth{background:#000}
+html[data-theme=light] .bt,html[data-theme=light] .cat{color:#fff}
+.nbar button{min-width:0;padding:0 4px;flex:1}
+.acts{flex-wrap:wrap}
+.btn.sm{display:inline-flex;align-items:center;gap:6px;justify-content:center}.btn svg{width:16px;height:16px}
+.set{background:var(--card);border-radius:22px;padding:6px 16px;margin-bottom:14px}
+.set h4{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin:14px 0 6px;font-weight:600}
+.srow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:.5px solid var(--sep)}.srow:last-child{border:0}
+.srow>b{flex:1;font-weight:500;font-size:16px}.srow small{display:block;color:var(--sub);font-size:12px;font-weight:400;margin-top:2px}
+.srow>svg{width:20px;height:20px;color:var(--sub);fill:none;flex:none}
+.tg{width:50px;height:30px;border-radius:15px;background:var(--fill);position:relative;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.tg.on{background:var(--acc)}.tg.on:after{left:23px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 0 12px}
+.mode{border-radius:16px;padding:7px 5px;background:var(--fill);font-size:12px;text-align:center;border:2px solid transparent}
+.mode.on{border-color:var(--acc);font-weight:600}
+.mode i{display:block;height:44px;border-radius:10px;margin-bottom:6px;border:.5px solid var(--sep)}
+.sw{display:flex;gap:14px;padding:6px 0 14px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px transparent}
+.sw button.on{box-shadow:0 0 0 2px var(--tx)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.quick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--card);border-radius:20px;padding:14px;text-align:left}
+.quick span svg{width:24px;height:24px;color:var(--acc);fill:none;margin-bottom:6px}
+.quick b{font-size:15px;font-weight:600}.quick small{color:var(--sub);font-size:12px}
+.offb{background:rgba(255,159,10,.16);color:#ff9f0a;border-radius:14px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+#dlstat{position:fixed;left:14px;right:14px;max-width:520px;margin:0 auto;bottom:calc(158px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;background:var(--bar);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:.5px solid var(--line);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:var(--sh);z-index:8}
+#dlstat.show{display:flex}
+#dlstat b{font-size:13px;font-weight:600;display:block}
+#dlstat span{font-size:12px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{height:3px;border-radius:2px;background:var(--fill);overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--acc);width:0}
+.rcode{font-size:44px;font-weight:800;letter-spacing:8px;text-align:center;color:var(--acc);margin:6px 0 4px;padding-left:8px}
+.mem{display:flex;align-items:center;gap:12px;padding:7px 0}
+.mem i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#bf5af2);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}
+.mem b{font-weight:500}
+.rpill{color:var(--acc)}.rpill b{font-size:13px}
 </style>
 </head>
 <body>
@@ -304,7 +364,7 @@ nav button.on{background:rgba(255,255,255,.14);color:var(--acc)}
 </div>
 
 <div id="np">
-  <div class="npTop"><button data-act="npclose"><span data-ico="down"></span></button><span>Sedang diputar</span></div>
+  <div class="npTop"><button data-act="npclose"><span data-ico="down"></span></button><span>Sedang diputar</span><span class="nowp" id="npr"></span></div>
   <div class="vid photo" id="vid"><div id="yt"></div><img id="npc" alt=""></div>
   <div class="npInfo"><div class="m"><b id="nt"></b><span id="na"></span></div><button class="ic heart" id="nh" data-act="heart"><span data-ico="heart"></span></button></div>
   <input type="range" id="seek" min="0" max="1000" value="0">
@@ -312,17 +372,19 @@ nav button.on{background:rgba(255,255,255,.14);color:var(--acc)}
   <div class="ctrls"><button data-act="prev"><span data-ico="prev"></span></button><button class="big" id="pp2" data-act="pp"><span data-ico="play"></span></button><button data-act="next"><span data-ico="next"></span></button></div>
   <div class="npAdd"><button class="btn ghost" data-act="addcur"><span data-ico="plus"></span> Tambah ke playlist</button></div>
   <div class="lyr"><h3>Lirik</h3><div id="lbody" class="lbody"></div></div>
-  <div class="nbar"><button id="nbl" data-act="lyrtoggle"><span data-ico="lyric"></span><i>Lirik</i></button><button data-act="queue"><span data-ico="queue"></span><i>Antrean</i></button><button data-act="ytm"><span data-ico="ext"></span><i>YT Music</i></button><button data-act="share"><span data-ico="share"></span><i>Bagikan</i></button></div>
+  <div class="nbar"><button id="nbl" data-act="lyrtoggle"><span data-ico="lyric"></span><i>Lirik</i></button><button data-act="queue"><span data-ico="queue"></span><i>Antrean</i></button><button data-act="ytm"><span data-ico="ext"></span><i>YT Music</i></button><button id="nbd" data-act="dlnp"><span data-ico="dlb"></span><i>Unduh</i></button><button id="nbr" data-act="room"><span data-ico="users"></span><i>Bareng</i></button><button data-act="share"><span data-ico="share"></span><i>Bagikan</i></button></div>
 </div>
 
 <nav>
   <button data-act="nav" data-v="home"><span data-ico="home"></span>Beranda</button>
   <button data-act="nav" data-v="search"><span data-ico="search"></span>Cari</button>
   <button data-act="nav" data-v="lib"><span data-ico="lib"></span>Koleksi</button>
+  <button data-act="nav" data-v="dl"><span data-ico="dl"></span>Unduhan</button>
   <button data-act="nav" data-v="profile"><span data-ico="user"></span>Profil</button>
 </nav>
 <div id="auth"></div>
 <div id="sheet" data-act="close"></div>
+<div id="dlstat"></div>
 <div id="toast"></div>
 
 <script>
@@ -363,6 +425,11 @@ down:sv(`<path d="m6 9 6 6 6-6" ${ln}/>`),
 back:sv(`<path d="m15 5-7 7 7 7" ${ln}/>`),
 note:sv(`<g ${ln}><path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></g>`),
 user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>')
+,dl:sv('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14"/>',"nf"),
+dlb:sv(`<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14" ${ln}/>`),
+gear:sv(`<g ${ln}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g>`),
+users:sv(`<g ${ln}><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></g>`),
+trash:sv(`<g ${ln}><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></g>`)
 };
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
@@ -373,9 +440,9 @@ async function api(p,o={}){
   if(!r.ok){if(r.status===401&&me&&!p.startsWith("/api/auth"))logout();throw new Error(d.error||"Terjadi error")}
   return d;
 }
-let st;function saveLib(){if(!me)return;clearTimeout(st);st=setTimeout(()=>api("/api/library",{method:"PUT",body:lib}).catch(()=>toast("Gagal menyimpan")),300)}
-async function loadLib(){if(me)try{const[l,p]=await Promise.all([api("/api/library"),api("/api/profile")]);lib=l;setMe({...me,...p})}catch{}}
-function logout(){me=null;localStorage.removeItem("me");lib={favorites:[],playlists:[]};render()}
+let st;function saveLib(){if(!me)return;try{localStorage.setItem("libc",JSON.stringify(lib))}catch{}clearTimeout(st);st=setTimeout(()=>api("/api/library",{method:"PUT",body:lib}).catch(()=>toast("Gagal menyimpan")),300)}
+async function loadLib(){if(me)try{const[l,p]=await Promise.all([api("/api/library"),api("/api/profile")]);lib=l;try{localStorage.setItem("libc",JSON.stringify(l))}catch{}setMe({...me,...p})}catch{}}
+function logout(){me=null;localStorage.removeItem("me");localStorage.removeItem("libc");lib={favorites:[],playlists:[]};render()}
 
 /* ---------- sheet ---------- */
 function sheet(h){$("#sheet").innerHTML='<div class="box">'+h+'</div>';$("#sheet").classList.add("open")}
@@ -391,8 +458,9 @@ function loginSheet(m){
   <label class="afield">${I.lock}<input id="p" type="password" placeholder="Password" autocomplete="${r?"new":"current"}-password"><button type="button" data-act="eye">${I.eye}</button></label>
   ${r?'<div class="ahint">Minimal 4 karakter</div>':""}
   <div class="err" id="err"></div><button class="btn abig" data-act="submit">${r?"Daftar":"Masuk"}</button>
+  <div class="or" style="width:100%;max-width:380px">atau</div><div class="gbtn" id="gbtn" style="width:100%;max-width:380px"></div>
   <p class="aterms">Akunmu disimpan di server musik ini.</p>`;
-  a.classList.add("open");
+  a.classList.add("open");renderGoogle();
   a.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")a.querySelector("[data-act=submit]").click()});
   setTimeout(()=>$("#u").focus(),150);
 }
@@ -404,7 +472,7 @@ function pickSheet(s){
 }
 function more(key,i){
   const s=L[key][i];pendingSong=s;moreIdx=i;
-  sheet(`<div class="row" style="cursor:default"><img src="${esc(s.cover)}"><div class="m"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div></div><button class="opt" data-act="qnext">Putar berikutnya</button><button class="opt" data-act="qadd">Tambah ke antrean</button><button class="opt" data-act="addpl">＋ Tambah ke playlist</button><button class="opt" data-act="shsong">Bagikan link</button><button class="opt" data-act="ytmsong">Buka di YouTube Music</button>`+(view==="detail"&&!(arg in SPEC)?`<button class="opt" data-act="rmpl">Hapus dari playlist ini</button>`:""));
+  sheet(`<div class="row" style="cursor:default"><img src="${esc(s.cover)}"><div class="m"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div></div><button class="opt" data-act="qnext">Putar berikutnya</button><button class="opt" data-act="qadd">Tambah ke antrean</button><button class="opt" data-act="addpl">＋ Tambah ke playlist</button><button class="opt" data-act="dlsong">${dlIds.has(s.id)?"Hapus dari unduhan":"Unduh lagu"}</button><button class="opt" data-act="shsong">Bagikan link</button><button class="opt" data-act="ytmsong">Buka di YouTube Music</button>`+(view==="detail"&&!(arg in SPEC)?`<button class="opt" data-act="rmpl">Hapus dari playlist ini</button>`:""));
 }
 function fav(s){
   if(!s)return;if(!me)return loginSheet();
@@ -414,18 +482,18 @@ function fav(s){
 const refreshHearts=()=>document.querySelectorAll(".heart").forEach(h=>h.classList.toggle("fav",isFav(h.dataset.id)));
 
 /* ---------- komponen ---------- */
-const head=t=>`<div class="top"><h1>${t}</h1><div class="topr">${me?streakPill():""}<button class="avatar" data-act="acc">${me?av(me):I.user}</button></div></div>`;
+const head=(t,x="")=>`<div class="top"><h1>${t}</h1><div class="topr"><button class="pill rpill" data-act="room" style="display:none"></button>${x}${me?streakPill():""}<button class="avatar" data-act="acc">${me?av(me):I.user}</button></div></div>`;
 function songRow(s,key,i){reg[s.id]=s;return `<div class="row" data-id="${s.id}" data-act="play" data-l="${key}" data-i="${i}"><img src="${esc(s.cover)}" loading="lazy"><div class="m"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div><button class="ic heart${isFav(s.id)?" fav":""}" data-act="heart" data-id="${s.id}">${I.heart}</button><button class="ic" data-act="more" data-l="${key}" data-i="${i}">${I.more}</button></div>`}
 const card=(s,key,i)=>{reg[s.id]=s;return `<div class="card" data-act="play" data-l="${key}" data-i="${i}"><img src="${esc(s.cover)}"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div>`};
 
 /* ---------- halaman ---------- */
 async function home(){
   main.innerHTML=head("...")+'<p class="empty">Memuat lagu populer...</p>';
-  let d;try{d=await api("/api/home")}catch{main.innerHTML=head("Beranda")+'<p class="empty">Gagal memuat. Pastikan server jalan.</p>';return}
+  let d;try{d=await api("/api/home")}catch{main.innerHTML=head("Beranda")+offBox();return}
   if(view!=="home")return;
   const h=new Date().getHours(),g=h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam";
   d.forEach((s,k)=>L["h"+k]=s.songs);
-  main.innerHTML=head(g)+(d[0]?`<div class="tiles">${d[0].songs.slice(0,6).map((s,i)=>`<div class="tile" data-act="play" data-l="h0" data-i="${i}"><img src="${esc(s.cover)}"><b>${esc(s.title)}</b></div>`).join("")}</div>`:"")
+  main.innerHTML=head(g)+quick()+(d[0]?`<div class="tiles">${d[0].songs.slice(0,6).map((s,i)=>`<div class="tile" data-act="play" data-l="h0" data-i="${i}"><img src="${esc(s.cover)}"><b>${esc(s.title)}</b></div>`).join("")}</div>`:"")
    +d.map((s,k)=>`<h2>${esc(s.title)}</h2><div class="car">${s.songs.map((x,i)=>card(x,"h"+k,i)).join("")}</div>`).join("");
   hl();
 }
@@ -495,7 +563,7 @@ function detail(a){
   const f=a in SPEC,p=f?SPEC[a]():lib.playlists.find(x=>x.id===a);
   if(!p){view="lib";return render()}
   L.d=p.songs;
-  main.innerHTML=`<button class="back" data-act="back">${I.back}</button><div class="hero"><div class="cov ${a==="top"?"top":a==="fav"?"fav":""}">${a==="top"?I.flame:a==="fav"?I.heart:p.songs[0]?`<img src="${esc(p.songs[0].cover)}">`:I.note}</div><h1>${esc(p.name)}</h1><p>${p.songs.length} lagu</p><div class="acts"><button class="play" data-act="playall">${I.play}</button>${f?"":'<button class="btn ghost" data-act="rename">Ubah nama</button><button class="btn ghost" data-act="delpl">Hapus</button>'}</div></div>`
+  main.innerHTML=`<button class="back" data-act="back">${I.back}</button><div class="hero"><div class="cov ${a==="top"?"top":a==="fav"?"fav":""}">${a==="top"?I.flame:a==="fav"?I.heart:p.songs[0]?`<img src="${esc(p.songs[0].cover)}">`:I.note}</div><h1>${esc(p.name)}</h1><p>${p.songs.length} lagu</p><div class="acts"><button class="play" data-act="playall">${I.play}</button><button class="btn ghost sm" data-act="dlall">${I.dlb} Unduh semua</button>${f?"":'<button class="btn ghost" data-act="rename">Ubah nama</button><button class="btn ghost" data-act="delpl">Hapus</button>'}</div></div>`
    +(p.songs.length?p.songs.map((s,i)=>songRow(s,"d",i)).join(""):'<p class="empty">Belum ada lagu.<br>Cari lagu, lalu tap ⋮ buat nambahin.</p>');
   hl();
 }
@@ -503,8 +571,8 @@ function detail(a){
 /* ---------- navigasi ---------- */
 function render(){
   scrollTo(0,0);
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="detail"?"lib":view)));
-  ({home,search,lib:libView,profile:profileView,detail:()=>detail(arg)})[view]();
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="detail"?"lib":view==="settings"?"profile":view)));
+  ({home,search,lib:libView,profile:profileView,detail:()=>detail(arg),dl:dlView,settings:settingsView})[view]();roomUI();
 }
 const go=(v,a=null)=>{hist.push([view,arg]);view=v;arg=a;render()};
 const back=()=>{const h=hist.pop()||["home",null];view=h[0];arg=h[1];render()};
@@ -525,13 +593,15 @@ window.onYouTubeIframeAPIReady=()=>{
 let anchor=null;
 function play(key,i){
   const all=L[key]||[],s=all[i];
-  if(s&&s.src!=="au"){queue=[s];qi=0;anchor=s}else{queue=[...all];qi=i;anchor=null}
+  if(room){const a=Math.max(0,i-100);roomAct("set",{queue:all.slice(a,a+300).map(roomSong),qi:i-a});return}
+  if(s&&s.src!=="au"&&!/^dl/.test(key)){queue=[s];qi=0;anchor=s}else{queue=[...all];qi=i;anchor=null}
   load();
 }
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mainArtist=a=>String(a||"").split(",")[0].trim();
 let fillP=null;
 function refill(){
+  if(room)return Promise.resolve();
   if(fillP)return fillP;
   if(!cur||queue.length-qi-1>=6)return Promise.resolve();
   fillP=(async()=>{
@@ -578,6 +648,9 @@ function load(){
 }
 const mvc={};let playing="";
 async function startPlay(s,at=0){
+  const loc=await localUrl(s.id);if(cur!==s)return;
+  if(loc){s.aud=true;s.local=true;try{ready&&player.pauseVideo()}catch{}au.src=loc;if(at)au.addEventListener("loadedmetadata",()=>{au.currentTime=at},{once:true});au.play().catch(()=>{});return}
+  s.local=false;
   if(s.src==="au"){try{ready&&player.pauseVideo()}catch{}au.src="/api/au/stream/"+s.id.slice(3);au.play().catch(()=>{});return}
   if(vmode!=="video"&&!s.fb){s.aud=true;try{ready&&player.pauseVideo()}catch{}au.src="/api/yt/stream/"+s.id;if(at)au.addEventListener("loadedmetadata",()=>{au.currentTime=at},{once:true});au.play().catch(()=>{});return}
   s.aud=false;au.pause();
@@ -595,7 +668,7 @@ let lrc=[],lcur=-1;
 const parseLrc=t=>t.split("\n").map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);return m?{t:+m[1]*60+ +m[2],x:m[3]}:null}).filter(Boolean);
 async function loadLyrics(s){
   const b=$("#lbody");lrc=[];lcur=-1;b.className="lbody";b.scrollTop=0;b.innerHTML='<p class="none">Memuat lirik...</p>';
-  let r={};try{r=await api("/api/lyrics?id="+s.id+"&title="+encodeURIComponent(s.title)+"&artist="+encodeURIComponent(s.artist)+"&d="+(s.duration||0))}catch{}
+  let r={};const dm=dlMeta.find(x=>x.id===s.id);if(dm&&dm.lyr&&(dm.lyr.synced||dm.lyr.plain))r=dm.lyr;else try{r=await api("/api/lyrics?id="+s.id+"&title="+encodeURIComponent(s.title)+"&artist="+encodeURIComponent(s.artist)+"&d="+(s.duration||0))}catch{}
   if(cur!==s)return;
   if(r.synced){lrc=parseLrc(r.synced);b.innerHTML=lrc.map((l,i)=>`<p data-act="lseek" data-t="${l.t}">${esc(l.x)||"···"}</p>`).join("")}
   else if(r.plain){b.className="lbody plain";b.innerHTML=r.plain.split("\n").map(x=>`<p>${esc(x)||"&nbsp;"}</p>`).join("")}
@@ -610,8 +683,8 @@ function syncLyr(c){
   const el=ps[k];
   if(el&&$("#np").classList.contains("open"))b.scrollTo({top:el.offsetTop-b.clientHeight/2+el.clientHeight/2,behavior:"smooth"});
 }
-const next=()=>{if(qi<queue.length-1){qi++;load()}else if(cur&&cur.src!=="au"){refill().then(()=>{if(qi<queue.length-1){qi++;load()}})}};
-const prev=()=>{if(qi>0){qi--;load()}};
+const next=()=>{if(room){if(qi<queue.length-1)roomAct("goto",{qi:qi+1,from:qi});return}if(qi<queue.length-1){qi++;load()}else if(cur&&cur.src!=="au"){refill().then(()=>{if(qi<queue.length-1){qi++;load()}})}};
+const prev=()=>{if(room){if(qi>0)roomAct("goto",{qi:qi-1,from:qi});return}if(qi>0){qi--;load()}};
 const hl=()=>document.querySelectorAll(".row[data-id]").forEach(e=>e.classList.toggle("on",!!cur&&e.dataset.id===cur.id));
 setInterval(()=>{
   if(!cur)return;
@@ -620,7 +693,7 @@ setInterval(()=>{
   if(!seeking){$("#seek").value=d?c/d*1000:0;$("#tc").textContent=fmt(c);$("#td").textContent=fmt(d)}
 },500);
 $("#seek").addEventListener("input",()=>{seeking=true;$("#tc").textContent=fmt(E.dur*$("#seek").value/1000)});
-$("#seek").addEventListener("change",()=>{E.seek(E.dur*$("#seek").value/1000);seeking=false});
+$("#seek").addEventListener("change",()=>{userSeek(E.dur*$("#seek").value/1000);seeking=false});
 
 /* ---------- streak, statistik, profil ---------- */
 const ymd=t=>{const x=new Date(t);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
@@ -637,11 +710,11 @@ function countPlay(s){
 }
 const av=u=>u.photo?`<img src="${esc(u.photo)}" referrerpolicy="no-referrer" alt="">`:esc((u.name||u.username||"?")[0].toUpperCase());
 function profileView(){
-  if(!me){main.innerHTML=head("Profil")+`<div class="empty">Masuk buat lihat streak, lagu yang disukai,<br>dan lagu yang paling sering kamu dengar.<br><br><button class="btn" data-act="login">Masuk / Daftar</button></div>`;return}
+  if(!me){main.innerHTML=head("Profil",GEAR)+`<div class="empty">Masuk buat lihat streak, lagu yang disukai,<br>dan lagu yang paling sering kamu dengar.<br><br><button class="btn" data-act="login">Masuk / Daftar</button></div>`;return}
   const k=streak(),plays=lib.plays||{},total=Object.values(plays).reduce((a,x)=>a+x.n,0),set=new Set(lib.days||[]),wk=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk.push({on:set.has(ymd(d)),l:"MSSRKJS"[d.getDay()],t:i===0})}
   const pc=(id,n,s)=>`<div class="pc" data-act="open" data-a="${id}">${mos(s)}<b>${esc(n)}</b><span>${s.length} lagu</span></div>`;
-  main.innerHTML=head("Profil")+`<div class="prof"><div class="pav${k.lit?" lit":""}">${av(me)}<button class="pedit" data-act="editp">${I.pencil}</button></div><h1>${esc(me.name||me.username)}</h1><p>${me.google?esc(me.email||""):"@"+esc(me.username)}</p><button class="btn ghost sm" data-act="editp">Edit profil</button></div>
+  main.innerHTML=head("Profil",GEAR)+`<div class="prof"><div class="pav${k.lit?" lit":""}">${av(me)}<button class="pedit" data-act="editp">${I.pencil}</button></div><h1>${esc(me.name||me.username)}</h1><p>${me.google?esc(me.email||""):"@"+esc(me.username)}</p><button class="btn ghost sm" data-act="editp">Edit profil</button></div>
   <div class="streak2${k.lit?" lit":""}"><div><b>${k.n}</b><span>hari beruntun</span><em>${k.lit?"Api menyala! Kamu sudah dengerin hari ini.":k.n?"Putar 1 lagu hari ini biar apinya nggak padam.":"Putar 1 lagu hari ini buat mulai streak."}</em></div><div class="flame">${I.flame}</div></div>
   <div class="week">${wk.map(d=>`<div class="${d.on?"on":""}${d.t?" t":""}"><i>${d.on?I.flame:""}</i><span>${d.l}</span></div>`).join("")}</div>
   <div class="stats"><div><b>${total}</b><span>Diputar</span></div><div><b>${lib.favorites.length}</b><span>Disukai</span></div><div><b>${Object.keys(plays).length}</b><span>Lagu unik</span></div></div>
@@ -693,6 +766,7 @@ function queueSheet(){
 }
 function addQ(s,next){
   if(!s)return;closeSheet();
+  if(room){roomAct("add",{song:roomSong(s),next:!!next});toast(next?"Diputar berikutnya":"Ditambah ke antrean");return}
   if(!cur){queue=[{...s}];qi=0;load();return}
   if(next)queue.splice(qi+1,0,{...s});else queue.push({...s});
   toast(next?"Diputar berikutnya":"Ditambah ke antrean");
@@ -710,10 +784,10 @@ function setSession(s){
 }
 if("mediaSession" in navigator){
   const ms=navigator.mediaSession,set=(a,f)=>{try{ms.setActionHandler(a,f)}catch{}};
-  set("play",()=>{wantPlay=true;E.play()});
-  set("pause",()=>{wantPlay=false;ka.pause();E.pause()});
+  set("play",()=>userPlay());
+  set("pause",()=>userPause());
   set("previoustrack",prev);set("nexttrack",next);
-  set("seekto",d=>E.seek(d.seekTime));
+  set("seekto",d=>userSeek(d.seekTime));
 }
 document.addEventListener("visibilitychange",()=>{
   if(!ready||!wantPlay||isAu())return;
@@ -728,7 +802,7 @@ const setPP=p=>{$("#pp1").innerHTML=$("#pp2").innerHTML=p?I.pause:I.play;if("med
 au.onplay=()=>{if(isAu())setPP(true)};
 au.onpause=()=>{if(isAu())setPP(false)};
 au.onended=()=>{if(isAu())next()};
-au.onerror=()=>{if(isAu()&&cur.aud&&!cur.fb){cur.fb=true;cur.aud=false;ready?startPlay(cur):(pending=true);return}if(isAu()){toast("Lagu ini tidak bisa diputar");next()}};
+au.onerror=()=>{if(isAu()&&cur.local){toast("File unduhan tidak bisa diputar");next();return}if(isAu()&&cur.aud&&!cur.fb){cur.fb=true;cur.aud=false;ready?startPlay(cur):(pending=true);return}if(isAu()){toast("Lagu ini tidak bisa diputar");next()}};
 const E={
   get dur(){return isAu()?(au.duration||0):(ready&&player.getDuration?player.getDuration()||0:0)},
   get t(){return isAu()?au.currentTime:(ready&&player.getCurrentTime?player.getCurrentTime()||0:0)},
@@ -746,6 +820,241 @@ function openYTM(s){
   const web="https://music.youtube.com/watch?v="+s.id;
   location.href=/Android/i.test(navigator.userAgent)?"intent://music.youtube.com/watch?v="+s.id+"#Intent;scheme=https;package=com.google.android.apps.youtube.music;S.browser_fallback_url="+encodeURIComponent(web)+";end":web;
 }
+
+/* ---------- tema ---------- */
+const ACC={pink:["Pink","#ff375f","#2b1b3d","#3a2150","#ffe3ea"],ungu:["Ungu","#bf5af2","#2a1745","#3b1f63","#f0e2ff"],biru:["Biru","#0a84ff","#12263f","#173a63","#dcebff"],hijau:["Hijau","#30d158","#12301f","#174a2c","#dcf6e5"],oranye:["Oranye","#ff9f0a","#3a2610","#55350f","#ffecd0"],merah:["Merah","#ff453a","#3a1512","#561a15","#ffe0dd"]};
+const MODES=[["system","Sistem"],["dark","Gelap"],["light","Terang"],["amoled","AMOLED"]];
+let tmode=localStorage.getItem("tmode")||"dark",tacc=localStorage.getItem("tacc")||"pink";
+if(!MODES.some(m=>m[0]===tmode))tmode="dark";if(!ACC[tacc])tacc="pink";
+const lightMQ=matchMedia("(prefers-color-scheme: light)");
+function applyTheme(){
+  const m=tmode==="system"?(lightMQ.matches?"light":"dark"):tmode,a=ACC[tacc],r=document.documentElement,lt=m==="light",am=m==="amoled";
+  r.dataset.theme=m;
+  r.style.setProperty("--acc",a[1]);
+  r.style.setProperty("--glow",am?"#000":lt?a[4]:a[2]);
+  r.style.setProperty("--glow2",am?"#000":lt?a[4]:a[3]);
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=lt?"#f2f2f7":"#000000";
+  try{if(window.NB&&NB.setTheme)NB.setTheme(lt)}catch{}
+}
+if(lightMQ.addEventListener)lightMQ.addEventListener("change",()=>{if(tmode==="system")applyTheme()});
+const GEAR=`<button class="avatar" data-act="settings" aria-label="Pengaturan">${I.gear}</button>`;
+const mb=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function settingsView(){
+  const tot=dlMeta.reduce((a,m)=>a+(m.size||0),0),prev={system:"linear-gradient(90deg,#f2f2f7 50%,#1c1c1e 50%)",dark:"#1c1c1e",light:"#fff",amoled:"#000"};
+  main.innerHTML=`<button class="back" data-act="back">${I.back}</button><h1 style="margin:6px 0 16px">Pengaturan</h1>
+  <div class="set"><h4>Tema</h4><div class="modes">${MODES.map(([k,n])=>`<button class="mode${tmode===k?" on":""}" data-act="tmode" data-m="${k}"><i style="background:${prev[k]}"></i>${n}</button>`).join("")}</div>
+  <h4>Warna aksen</h4><div class="sw">${Object.entries(ACC).map(([k,a])=>`<button class="${tacc===k?"on":""}" style="background:${a[1]}" data-act="tacc" data-k="${k}" aria-label="${a[0]}"></button>`).join("")}</div></div>
+  <div class="set"><h4>Unduhan &amp; offline</h4>
+   <div class="srow"><b>Simpan juga ke folder HP<small>${NBS()?"Masuk ke folder Musik/Nocturne":"Browser akan ikut mengunduh file lagunya"}</small></b><button class="tg${dlphone?" on":""}" data-act="tgphone" aria-label="Simpan ke folder HP"></button></div>
+   <div class="srow" data-act="dlopen" style="cursor:pointer"><b>Lagu yang diunduh<small>${dlMeta.length} lagu · ${mb(tot)}</small></b>${I.chev}</div>
+   ${dlMeta.length?`<div class="srow"><b>Hapus semua unduhan<small>File di folder HP tidak ikut terhapus</small></b><button class="btn ghost sm" data-act="dlclear">Hapus</button></div>`:""}</div>
+  <div class="set"><h4>Dengar Bareng</h4><div class="srow" data-act="room" style="cursor:pointer"><b>${room?"Room "+esc(room.code):"Buat atau gabung room"}<small>Putar lagu sinkron bareng teman</small></b>${I.chev}</div></div>
+  ${window.NB&&NB.changeServer?`<div class="set"><h4>Server</h4><div class="srow"><b>Alamat server<small>Ganti kalau alamat tunnel berubah</small></b><button class="btn ghost sm" data-act="chsrv">Ganti</button></div></div>`:""}`;
+}
+
+/* ---------- unduhan & offline ---------- */
+const DBP=()=>DBP.p||(DBP.p=new Promise((ok,no)=>{const r=indexedDB.open("nocturne",1);r.onupgradeneeded=()=>{r.result.createObjectStore("meta",{keyPath:"id"});r.result.createObjectStore("blob",{keyPath:"id"})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const idb=(st,mode,fn)=>DBP().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,mode);let out;try{out=fn(t)}catch(e){no(e);return}t.oncomplete=()=>ok(out&&out.result!==undefined?out.result:out);t.onerror=t.onabort=()=>no(t.error)}));
+let dlMeta=[],dlIds=new Set(),dlq=[],dlbusy=false,dlprog={},dlAbort=null,dlphone=localStorage.getItem("dlphone")!=="0";
+const dlReady=idb("meta","readonly",t=>t.objectStore("meta").getAll()).then(a=>{dlMeta=(a||[]).sort((x,y)=>y.ts-x.ts);dlIds=new Set(dlMeta.map(m=>m.id))}).catch(()=>{});
+const NBS=()=>!!(window.NB&&typeof NB.saveBegin==="function");
+const covUrls={},covOf=m=>m.coverBlob?(covUrls[m.id]||(covUrls[m.id]=URL.createObjectURL(m.coverBlob))):(m.cover||"");
+const localSong=m=>({...slim(m),cover:covOf(m)});
+let _lu=null;
+async function localUrl(id){
+  await dlReady;if(!dlIds.has(id))return null;
+  try{const r=await idb("blob","readonly",t=>t.objectStore("blob").get(id));if(!r||!r.blob)return null;if(_lu)URL.revokeObjectURL(_lu);return _lu=URL.createObjectURL(r.blob)}catch{return null}
+}
+const extOf=m=>/webm/.test(m)?"webm":/mp4|m4a|aac/.test(m)?"m4a":/mpeg|mp3/.test(m)?"mp3":/ogg|opus/.test(m)?"ogg":"m4a";
+const fname=(s,mime)=>((s.artist?s.artist+" - ":"")+s.title).replace(/[\\\/:*?"<>|\r\n]+/g," ").replace(/\s+/g," ").trim().slice(0,110)+"."+extOf(mime);
+const b64of=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(b)});
+async function nbSave(blob,name,mime){
+  const id=NB.saveBegin(name,mime);if(!id)return "";
+  for(let o=0;o<blob.size;o+=393216){if(!NB.saveChunk(id,await b64of(blob.slice(o,o+393216)))){NB.saveEnd(id,false);return ""}}
+  return NB.saveEnd(id,true)||"";
+}
+function browserSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
+async function dlOne(s){
+  dlAbort=new AbortController();
+  const r=await fetch("/api/dl/"+encodeURIComponent(s.id),{signal:dlAbort.signal});
+  if(!r.ok){let m="server "+r.status;try{m=(await r.json()).error||m}catch{}throw new Error(m)}
+  const mime=(r.headers.get("content-type")||"audio/mp4").split(";")[0],total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;dlprog[s.id]=total?got/total:0;dlStatus()}
+  const blob=new Blob(parts,{type:mime});
+  if(blob.size<20000)throw new Error("file kosong");
+  let coverBlob=null,lyr=null;
+  try{if(/^https?:/.test(s.cover||"")){const c=await fetch("/api/img?u="+encodeURIComponent(s.cover));if(c.ok)coverBlob=await c.blob()}}catch{}
+  try{lyr=await api("/api/lyrics?id="+encodeURIComponent(s.id)+"&title="+encodeURIComponent(s.title)+"&artist="+encodeURIComponent(s.artist)+"&d="+(s.duration||0))}catch{}
+  const name=fname(s,mime);let phone="";
+  if(dlphone){try{if(NBS())phone=await nbSave(blob,name,mime);else{browserSave(blob,name);phone="browser"}}catch{}}
+  const meta={...slim(s),mime,size:blob.size,ts:Date.now(),coverBlob,lyr,phone};
+  await idb(["meta","blob"],"readwrite",t=>{t.objectStore("blob").put({id:s.id,blob});t.objectStore("meta").put(meta)});
+  dlMeta=[meta,...dlMeta.filter(x=>x.id!==s.id)];dlIds.add(s.id);
+  return phone;
+}
+async function dlRun(){
+  dlbusy=true;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+  while(dlq.length){
+    const s=dlq[0];
+    try{const p=await dlOne(s);toast(p&&p!=="browser"?"Tersimpan di "+p:"Diunduh: "+s.title)}
+    catch(e){if(e.name!=="AbortError")toast("Gagal unduh "+s.title+(e.message?" ("+e.message+")":""))}
+    dlq.shift();delete dlprog[s.id];dlStatus();
+  }
+  dlbusy=false;dlAbort=null;dlStatus();if(view==="dl")dlView();else if(view==="settings")settingsView();
+}
+function dlEnqueue(list){
+  const add=list.filter(s=>s&&s.id&&!dlIds.has(s.id)&&!dlq.some(x=>x.id===s.id)).map(slim);
+  if(!add.length){toast("Sudah diunduh");return}
+  dlq.push(...add);toast(add.length>1?add.length+" lagu masuk antrean unduhan":"Mulai mengunduh");dlStatus();if(!dlbusy)dlRun();
+}
+function dlStatus(){
+  const e=$("#dlstat");if(!dlq.length){e.classList.remove("show");return}
+  const s=dlq[0],p=Math.round((dlprog[s.id]||0)*100);
+  e.innerHTML=`<div class="m"><b>Mengunduh${dlq.length>1?" ("+dlq.length+" lagu)":""}</b><span>${esc(s.title)}${p?" · "+p+"%":""}</span><div class="pbar"><i style="width:${p}%"></i></div></div><button class="ic" data-act="dlcancel" aria-label="Batalkan">${I.x}</button>`;
+  e.classList.add("show");
+}
+async function dlDel(id){
+  await idb(["meta","blob"],"readwrite",t=>{t.objectStore("meta").delete(id);t.objectStore("blob").delete(id)});
+  dlMeta=dlMeta.filter(x=>x.id!==id);dlIds.delete(id);if(covUrls[id]){URL.revokeObjectURL(covUrls[id]);delete covUrls[id]}
+  if(view==="dl")dlView();
+}
+async function dlClear(){
+  await idb(["meta","blob"],"readwrite",t=>{t.objectStore("meta").clear();t.objectStore("blob").clear()});
+  dlMeta=[];dlIds=new Set();Object.keys(covUrls).forEach(k=>{URL.revokeObjectURL(covUrls[k]);delete covUrls[k]});
+  closeSheet();toast("Semua unduhan dihapus");if(view==="dl")dlView();else if(view==="settings")settingsView();
+}
+async function dlToggle(s){
+  if(!s)return;
+  if(dlIds.has(s.id)){await dlDel(s.id);toast("Unduhan dihapus");return}
+  dlEnqueue([s]);
+}
+const dlRow=(s,i)=>`<div class="row" data-id="${esc(s.id)}" data-act="play" data-l="dl" data-i="${i}"><div class="cov">${s.cover?`<img src="${esc(s.cover)}">`:I.note}</div><div class="m"><b>${esc(s.title)}</b><span>${esc(s.artist)} · ${mb(dlMeta[i].size||0)}</span></div><button class="ic" data-act="dldel" data-id="${esc(s.id)}" aria-label="Hapus unduhan">${I.trash}</button></div>`;
+async function dlView(){
+  await dlReady;if(view!=="dl")return;
+  const tot=dlMeta.reduce((a,m)=>a+(m.size||0),0);L.dl=dlMeta.map(localSong);
+  main.innerHTML=head("Unduhan",GEAR)+(navigator.onLine?"":`<div class="offb">Mode offline · lagu yang sudah diunduh tetap bisa diputar</div>`)
+   +(dlMeta.length?`<p class="shint" style="margin:0 4px 12px">${dlMeta.length} lagu · ${mb(tot)}</p><div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn sm" data-act="dlplay">${I.play} Putar semua</button><button class="btn ghost sm" data-act="dlshuf">Acak</button></div>`+L.dl.map(dlRow).join("")
+    :`<div class="empty">Belum ada lagu yang diunduh.<br>Buka lagu lalu tap <b>Unduh</b><br>(atau menu ⋮ → Unduh lagu).<br>Lagu yang diunduh bisa diputar tanpa internet.</div>`);
+  hl();
+}
+const quick=()=>`<div class="quick"><button data-act="room"><span>${I.users}</span><b>Dengar Bareng</b><small>${room?"Room "+esc(room.code):"Sinkron sama teman"}</small></button><button data-act="dlopen"><span>${I.dlb}</span><b>Unduhan</b><small>${dlMeta.length} lagu offline</small></button></div>`;
+const offBox=()=>`<div class="empty">Tidak bisa terhubung ke server.<br>${dlMeta.length?"Lagu yang sudah diunduh tetap bisa diputar.":"Cek koneksi internet kamu."}<br><br><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn sm" data-act="reload">Coba lagi</button><button class="btn ghost sm" data-act="dlopen">Buka Unduhan</button>${window.NB&&NB.changeServer?'<button class="btn ghost sm" data-act="chsrv">Ganti server</button>':""}</div></div>`;
+function dlUI(){
+  const b=$("#nbd");if(!b||!cur)return;
+  const has=dlIds.has(cur.id),busy=dlq.some(x=>x.id===cur.id);
+  b.classList.toggle("on",has||busy);b.querySelector("i").textContent=has?"Diunduh":busy?"Mengunduh":"Unduh";
+}
+setInterval(dlUI,1000);
+
+/* ---------- dengar bareng ---------- */
+let room=null;
+const cid=localStorage.getItem("cid")||(()=>{const v=uid()+uid();localStorage.setItem("cid",v);return v})();
+const rname=()=>localStorage.getItem("rname")||(me&&(me.name||me.username))||"";
+const srvNow=()=>Date.now()+(room?room.off:0);
+const roomExpected=st=>st.playing?st.pos+Math.max(0,(srvNow()-st.at)/1000):st.pos;
+const roomSong=s=>{const o=slim(s);if(!/^https?:/.test(o.cover||""))o.cover=(dlMeta.find(x=>x.id===s.id)||{}).cover;return o};
+async function roomAct(type,body={}){
+  if(!room)return;
+  try{await api("/api/room/"+room.code+"/act",{method:"POST",body:{cid,type,...body}})}catch(e){toast(e.message)}
+}
+const MSG={set:st=>"memutar "+st.queue[st.qi].title,goto:st=>"memutar "+st.queue[st.qi].title,pause:()=>"menjeda lagu",resume:()=>"melanjutkan lagu",seek:()=>"memindah posisi lagu",add:()=>"menambah lagu ke antrean"};
+function roomSeekOnLoad(){
+  const s=cur;if(roomSeekOnLoad.h)au.removeEventListener("loadedmetadata",roomSeekOnLoad.h);
+  const h=()=>{if(!room||cur!==s)return;const e=roomExpected(room.state);if(e>1.5)au.currentTime=Math.min(e,(au.duration||e+1)-.5);if(!room.state.playing){wantPlay=false;au.pause()}};
+  roomSeekOnLoad.h=h;au.addEventListener("loadedmetadata",h,{once:true});
+}
+function roomApply(st,by,first,type){
+  const had=room.state;room.state=st;
+  if(!st.queue.length||st.qi<0)return;
+  const want=st.queue[st.qi],same=!!cur&&cur.id===want.id,changed=!same||(had&&st.rev!==had.rev);
+  const old=new Map(queue.map(x=>[x.id,x]));
+  queue=st.queue.map(x=>old.get(x.id)||{...x});qi=st.qi;
+  if(changed){anchor=null;load();roomSeekOnLoad()}
+  else{
+    const exp=roomExpected(st);
+    if(st.playing&&!E.playing){wantPlay=true;E.play()}else if(!st.playing&&E.playing){wantPlay=false;ka.pause();E.pause()}
+    if(first||type==="seek"||type==="pause"||type==="resume"){if(Math.abs(E.t-exp)>(type==="seek"?.3:1))E.seek(exp)}
+  }
+  if(!first&&by&&MSG[type])toast(by+" "+MSG[type](st));
+}
+async function roomJoin(code,name){
+  code=String(code||"").trim().toUpperCase();name=(name||"").trim()||"Tamu";
+  if(!/^[A-Z0-9]{4,8}$/.test(code)){toast("Kode room tidak valid");return false}
+  let off=0;
+  try{const t0=Date.now(),r=await api("/api/room/"+code);off=r.now-(t0+Date.now())/2}catch{toast("Room tidak ditemukan");return false}
+  roomLeave(true);localStorage.setItem("rname",name);
+  const es=new EventSource("/api/room/"+code+"/events?cid="+encodeURIComponent(cid)+"&name="+encodeURIComponent(name));
+  room={code,es,name,members:[],state:{queue:[],qi:-1,playing:false,pos:0,at:0,rev:0},off};
+  es.addEventListener("hello",e=>{const d=JSON.parse(e.data);room.members=d.members;roomApply(d.state,null,true);roomUI()});
+  es.addEventListener("members",e=>{
+    const d=JSON.parse(e.data),was=room.members;room.members=d;
+    if(was.length&&d.length>was.length){const n=d.find(x=>!was.some(y=>y.id===x.id));if(n&&n.id!==cid)toast(n.name+" gabung")}
+    roomUI();if(room&&$("#sheet").classList.contains("open")&&$("#rcode"))roomSheet();
+  });
+  es.addEventListener("state",e=>{const d=JSON.parse(e.data);roomApply(d.state,d.by,false,d.type)});
+  es.onerror=()=>{if(room&&room.es===es&&es.readyState===2){room=null;roomUI();toast("Room sudah berakhir")}};
+  closeSheet();roomUI();toast("Masuk ke room "+code);
+  return true;
+}
+function roomLeave(silent){
+  if(!room)return;try{room.es.close()}catch{}room=null;roomUI();if(!silent)toast("Keluar dari room");
+}
+function roomUI(){
+  document.querySelectorAll(".rpill").forEach(b=>{b.style.display=room?"flex":"none";if(room)b.innerHTML=I.users+"<b>"+esc(room.code)+" · "+room.members.length+"</b>"});
+  const n=$("#npr");if(n)n.textContent=room?"· Room "+room.code:"";
+  const b=$("#nbr");if(b)b.classList.toggle("on",!!room);
+}
+function roomSheet(code){
+  if(room){
+    sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rshare" style="margin-top:14px">Bagikan undangan</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
+    return;
+  }
+  sheet(`<h3>Dengar Bareng</h3><p class="shint" style="text-align:center;margin:0 0 12px">Dengerin lagu yang sama dengan waktu yang sinkron. Buat room, lalu kirim kodenya ke teman.</p><input id="rn" placeholder="Nama kamu" maxlength="30" value="${esc(rname())}"><button class="btn" data-act="rcreate">Buat room baru</button><div class="or">atau gabung pakai kode</div><input id="rc" placeholder="Kode room" maxlength="8" autocapitalize="characters" autocomplete="off" value="${esc(code||"")}"><div class="err" id="err"></div><button class="btn ghost" data-act="rjoin">Gabung</button>`);
+}
+async function roomShare(){
+  if(!room)return;
+  const url=location.origin+"/?room="+room.code,text="Dengerin bareng aku di Nocturne! Kode room: "+room.code;
+  try{if(navigator.share){await navigator.share({title:"Dengar Bareng",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text+"\n"+url);toast("Undangan disalin")}catch{toast("Kode room: "+room.code)}
+}
+setInterval(()=>{
+  if(!room||!room.state||!room.state.playing||!cur||!E.playing)return;
+  const e=roomExpected(room.state);if(Math.abs(E.t-e)>2.5)E.seek(e);
+},5000);
+function userPlay(){wantPlay=true;if(room)roomAct("resume",{pos:E.t});else E.play()}
+function userPause(){wantPlay=false;ka.pause();if(room)roomAct("pause",{pos:E.t});else E.pause()}
+const userSeek=x=>{if(room)roomAct("seek",{pos:x});else E.seek(x)};
+
+const ACTS2={
+  settings:()=>go("settings"),
+  dlopen:()=>{closeSheet();hist=[];view="dl";arg=null;render()},
+  tmode:d=>{tmode=d.m;localStorage.setItem("tmode",tmode);applyTheme();settingsView()},
+  tacc:d=>{tacc=d.k;localStorage.setItem("tacc",tacc);applyTheme();settingsView()},
+  tgphone:()=>{dlphone=!dlphone;localStorage.setItem("dlphone",dlphone?"1":"0");settingsView()},
+  dlsong:()=>{const s=pendingSong;closeSheet();dlToggle(s)},
+  dlnp:()=>dlToggle(cur),
+  dlall:()=>{const p=arg in SPEC?SPEC[arg]():lib.playlists.find(x=>x.id===arg);if(p)dlEnqueue(p.songs)},
+  dldel:d=>dlDel(d.id).then(()=>toast("Unduhan dihapus")),
+  dlclear:()=>sheet(`<h3>Hapus semua unduhan?</h3><p class="shint" style="text-align:center">Lagu di folder HP tidak ikut terhapus.</p><button class="opt" data-act="dlclear2" style="color:#ff453a">Ya, hapus semua</button><button class="opt" data-act="close">Batal</button>`),
+  dlclear2:()=>dlClear(),
+  dlcancel:()=>{dlq.splice(1);if(dlAbort)dlAbort.abort()},
+  dlplay:()=>{if(L.dl&&L.dl.length)play("dl",0)},
+  dlshuf:()=>{if(L.dl&&L.dl.length){L.dl2=shuf([...L.dl]);play("dl2",0)}},
+  room:()=>roomSheet(),
+  rcreate:async()=>{
+    const n=$("#rn").value.trim()||"Tamu";
+    try{const r=await api("/api/room",{method:"POST",body:{}});await roomJoin(r.code,n);if(room)roomSheet()}catch(e){const x=$("#err");if(x)x.textContent=e.message}
+  },
+  rjoin:async()=>{
+    const ok=await roomJoin($("#rc").value,$("#rn").value);
+    if(ok)roomSheet();else{const x=$("#err");if(x)x.textContent="Kode room tidak ditemukan"}
+  },
+  rleave:()=>{roomLeave();closeSheet()},
+  rshare:roomShare,
+  reload:()=>render(),
+  chsrv:()=>{try{NB.changeServer()}catch{}},
+};
 
 /* ---------- semua klik ---------- */
 function curPl(){return lib.playlists.find(x=>x.id===arg)}
@@ -780,7 +1089,7 @@ document.addEventListener("click",e=>{
       catch(x){$("#err").textContent=x.message}
     },
     logout:()=>{closeSheet();logout()},
-    pp:()=>{if(cur)E.playing?(wantPlay=false,E.pause()):(wantPlay=true,E.play())},
+    pp:()=>{if(cur)E.playing?userPause():userPlay()},
     next,prev,
     hq:()=>{$("#q").value=d.q;$("#sw").classList.add("has");addHist(d.q);doSearch(d.q);$("#q").blur()},
     hdel:()=>{const hs=getHist();hs.splice(+d.i,1);setHist(hs);showHistory();$("#q").focus()},
@@ -801,10 +1110,10 @@ document.addEventListener("click",e=>{
     eye:()=>{const p=$("#p");p.type=p.type==="password"?"text":"password"},
     lyrtoggle:()=>{$("#np").classList.toggle("lyrmode");$("#nbl").classList.toggle("on");lcur=-2},
     queue:queueSheet,
-    qrem:()=>{queue.splice(+d.i,1);queueSheet()},
+    qrem:()=>{if(room){roomAct("rem",{i:+d.i});closeSheet()}else{queue.splice(+d.i,1);queueSheet()}},
     qnext:()=>addQ(pendingSong,true),
     qadd:()=>addQ(pendingSong,false),
-    qplay:()=>{qi=+d.i;load();closeSheet()},
+    qplay:()=>{if(room)roomAct("goto",{qi:+d.i});else{qi=+d.i;load()}closeSheet()},
     share:()=>shareSong(cur),
     shsong:()=>{closeSheet();shareSong(pendingSong)},
     ssrc:()=>{ssrc=d.s;const v=$("#q")?$("#q").value:"";search();if(v){$("#q").value=v;$("#sw").classList.add("has");doSearch(v)}},
@@ -813,11 +1122,11 @@ document.addEventListener("click",e=>{
     cat:()=>{const c=cats[+d.i];$("#q").value=c.name;$("#sw").classList.add("has");doSearch(c.q)},
     qclear:()=>{$("#q").value="";$("#sw").classList.remove("has");showBrowse();$("#q").focus()},
     qcancel:()=>{$("#q").value="";$("#sw").classList.remove("has","focus");$("#q").blur();showBrowse()},
-    lseek:()=>E.seek(+d.t),
+    lseek:()=>userSeek(+d.t),
     npopen:()=>$("#np").classList.add("open"),
     npclose:()=>$("#np").classList.remove("open"),
   };
-  (acts[a]||(()=>{}))();
+  (acts[a]||(ACTS2[a]&&(()=>ACTS2[a](d)))||(()=>{}))();
 });
 
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG"||i.dataset.r)return;i.dataset.r=1;
@@ -826,7 +1135,16 @@ document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG"||i.d
 document.querySelectorAll("[data-ico]").forEach(e=>e.innerHTML=I[e.dataset.ico]);
 let vmode="photo";$("#vid").classList.add("photo");
 document.addEventListener("mousedown",e=>{if(e.target.closest(".hist"))e.preventDefault()});
-loadLib().then(render);
+try{const c=JSON.parse(localStorage.getItem("libc")||"null");if(c&&me)lib=c}catch{}
+applyTheme();
+if(!navigator.onLine)view="dl";
+addEventListener("offline",()=>toast("Kamu offline. Lagu yang diunduh tetap bisa diputar."));
+addEventListener("online",()=>toast("Kembali online"));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+loadLib().then(render).then(()=>{
+  const q=new URLSearchParams(location.search).get("room");
+  if(q){history.replaceState(null,"",location.pathname);setTimeout(()=>roomSheet(q),300)}
+});
 </script>
 </body>
 </html>

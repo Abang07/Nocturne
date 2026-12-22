@@ -4,7 +4,20 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.ContentValues;
 import android.graphics.Color;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.webkit.JsResult;
+import android.webkit.WebChromeClient;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.util.HashMap;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
@@ -54,6 +67,86 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void err(String e) { toast("Hook error: " + e); }
 
+        final HashMap<String, Object[]> saves = new HashMap<>();
+
+        // Simpan lagu yang diunduh ke folder Musik/Nocturne di HP
+        @JavascriptInterface
+        public String saveBegin(String name, String mime) {
+            try {
+                String id = String.valueOf(System.nanoTime());
+                OutputStream os; Object ref;
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Audio.Media.DISPLAY_NAME, name);
+                    v.put(MediaStore.Audio.Media.MIME_TYPE, mime);
+                    v.put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/Nocturne");
+                    v.put(MediaStore.Audio.Media.IS_PENDING, 1);
+                    Uri uri = getContentResolver().insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, v);
+                    if (uri == null) return "";
+                    os = getContentResolver().openOutputStream(uri);
+                    ref = uri;
+                } else {
+                    File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Nocturne");
+                    dir.mkdirs();
+                    File f = new File(dir, name);
+                    os = new FileOutputStream(f);
+                    ref = f;
+                }
+                if (os == null) return "";
+                saves.put(id, new Object[]{os, ref, name});
+                return id;
+            } catch (Throwable e) { return ""; }
+        }
+
+        @JavascriptInterface
+        public boolean saveChunk(String id, String b64) {
+            try {
+                Object[] s = saves.get(id);
+                ((OutputStream) s[0]).write(Base64.decode(b64, Base64.DEFAULT));
+                return true;
+            } catch (Throwable e) { return false; }
+        }
+
+        @JavascriptInterface
+        public String saveEnd(String id, boolean ok) {
+            Object[] s = saves.remove(id);
+            if (s == null) return "";
+            try { ((OutputStream) s[0]).close(); } catch (Throwable e) { ok = false; }
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    Uri uri = (Uri) s[1];
+                    if (ok) {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.Audio.Media.IS_PENDING, 0);
+                        getContentResolver().update(uri, v, null, null);
+                    } else getContentResolver().delete(uri, null, null);
+                } else {
+                    File f = (File) s[1];
+                    if (ok) MediaScannerConnection.scanFile(MainActivity.this, new String[]{f.getAbsolutePath()}, null, null);
+                    else f.delete();
+                }
+            } catch (Throwable e) { }
+            return ok ? "Musik/Nocturne/" + s[2] : "";
+        }
+
+        // Warna latar & status bar mengikuti tema aplikasi
+        @JavascriptInterface
+        public void setTheme(final boolean light) {
+            runOnUiThread(() -> {
+                int bg = Color.parseColor(light ? "#f2f2f7" : "#000000");
+                web.setBackgroundColor(bg);
+                getWindow().setStatusBarColor(bg);
+                getWindow().setNavigationBarColor(bg);
+                View d = getWindow().getDecorView();
+                int f = d.getSystemUiVisibility();
+                int mask = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                d.setSystemUiVisibility(light ? (f | mask) : (f & ~mask));
+            });
+        }
+
+        @JavascriptInterface
+        public void changeServer() { runOnUiThread(() -> askUrl("Ganti alamat server.")); }
+
         @JavascriptInterface
         public void update(final String t, final String a, final String u, final boolean p, final double pos, final double dur) {
             if (firstUpdate) { firstUpdate = false; toast("Hook aktif: " + t + " | playing=" + p); }
@@ -76,6 +169,8 @@ public class MainActivity extends Activity {
         prefs = getSharedPreferences("nocturne", MODE_PRIVATE);
         if (Build.VERSION.SDK_INT >= 33)
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        if (Build.VERSION.SDK_INT < 29)
+            requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 2);
 
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0b0d17"));
@@ -87,6 +182,20 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.addJavascriptInterface(new Bridge(), "NB");
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onJsConfirm(WebView v, String url, String msg, final JsResult r) {
+                new AlertDialog.Builder(MainActivity.this).setMessage(msg).setCancelable(false)
+                    .setPositiveButton("OK", (d, w) -> r.confirm()).setNegativeButton("Batal", (d, w) -> r.cancel()).show();
+                return true;
+            }
+            @Override
+            public boolean onJsAlert(WebView v, String url, String msg, final JsResult r) {
+                new AlertDialog.Builder(MainActivity.this).setMessage(msg).setCancelable(false)
+                    .setPositiveButton("OK", (d, w) -> r.confirm()).show();
+                return true;
+            }
+        });
 
         web.setWebViewClient(new WebViewClient() {
             @Override

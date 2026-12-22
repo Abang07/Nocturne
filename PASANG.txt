@@ -18,3 +18,16 @@ VPS (Termius):
 GANTI LOGO (opsional, sebelum git add):
   pkg install python python-pillow
   python ganti_logo.py ~/storage/downloads/logo.png
+
+FITUR BARU (v1.3):
+  - Tema: Profil > ikon roda gigi > Pengaturan (Sistem / Gelap / Terang / AMOLED + warna aksen)
+  - Unduh lagu: tombol "Unduh" di layar Sedang diputar, atau menu titik tiga > Unduh lagu, atau "Unduh semua" di playlist.
+    File masuk ke folder HP Musik/Nocturne dan juga disimpan di dalam aplikasi untuk offline.
+  - Offline: tab "Unduhan". Kalau tidak ada internet, aplikasi otomatis buka tab ini.
+  - Dengar Bareng: Beranda > Dengar Bareng. Server HARUS jalan terus (VPS + pm2). Tidak jalan di Vercel.
+
+LOGIN GOOGLE:
+  1. console.cloud.google.com > APIs & Services > Credentials > Create OAuth client ID > Web application.
+  2. Authorized JavaScript origins: isi alamat situs kamu (https://....).
+  3. Salin Client ID, lalu di VPS: pm2 restart nocturne --update-env  (setelah set GOOGLE_CLIENT_ID=<id> di environment-nya,
+     mis. GOOGLE_CLIENT_ID=xxxx pm2 restart nocturne --update-env). Di Vercel: Settings > Environment Variables.
