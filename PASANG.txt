@@ -31,3 +31,9 @@ LOGIN GOOGLE:
   2. Authorized JavaScript origins: isi alamat situs kamu (https://....).
   3. Salin Client ID, lalu di VPS: pm2 restart nocturne --update-env  (setelah set GOOGLE_CLIENT_ID=<id> di environment-nya,
      mis. GOOGLE_CLIENT_ID=xxxx pm2 restart nocturne --update-env). Di Vercel: Settings > Environment Variables.
+
+v1.4:
+  - Pemutar: tombol Acak, Ulangi, Unduh, dan pilihan Foto / Video.
+  - Notifikasi: tombol Suka (hati) dan Acak berfungsi.
+  - Bagikan playlist: buka playlist > Bagikan > kirim kodenya. Teman: Koleksi > tombol + > Impor dari kode playlist.
+  - Dengar Bareng: undangan sekarang cuma kode room (tanpa link).

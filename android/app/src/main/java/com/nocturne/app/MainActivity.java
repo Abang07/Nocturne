@@ -13,6 +13,7 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.JsResult;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -46,13 +47,15 @@ public class MainActivity extends Activity {
         + "var playing=ap?!a.paused:((typeof wantPlay!=='undefined')?!!wantPlay:(!!ms&&ms.playbackState==='playing'));"
         + "var pos=(ap&&isFinite(a.currentTime))?Math.floor(a.currentTime*1000):0;"
         + "var dur=(ap&&isFinite(a.duration))?Math.floor(a.duration*1000):0;"
+        + "try{if(NB.flags)NB.flags(!!(c&&typeof isFav==='function'&&isFav(c.id)),typeof shufOn!=='undefined'&&!!shufOn)}catch(x){}"
         + "NB.update(title,artist||'',art,playing,pos,dur);"
         + "}catch(e){if(!window.__nbe){window.__nbe=1;NB.err(String(e))}}},1000)})();";
 
     static MainActivity inst;
     WebView web;
     SharedPreferences prefs;
-    boolean dialogOpen = false;
+    boolean dialogOpen = false, offlineShown = false;
+    ValueCallback<Uri[]> fileCb;
 
     static void js(final String code) {
         final MainActivity a = inst;
@@ -148,6 +151,15 @@ public class MainActivity extends Activity {
         public void changeServer() { runOnUiThread(() -> askUrl("Ganti alamat server.")); }
 
         @JavascriptInterface
+        public void flags(final boolean liked, final boolean shuf) {
+            final MediaService s = MediaService.inst;
+            if (s != null) s.main.post(() -> s.setFlags(liked, shuf));
+        }
+
+        @JavascriptInterface
+        public void retry() { runOnUiThread(() -> { offlineShown = false; web.loadUrl(prefs.getString("url", DEFAULT_URL)); }); }
+
+        @JavascriptInterface
         public void update(final String t, final String a, final String u, final boolean p, final double pos, final double dur) {
             if (firstUpdate) { firstUpdate = false; toast("Hook aktif: " + t + " | playing=" + p); }
             final MediaService s = MediaService.inst;
@@ -184,6 +196,14 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "NB");
         web.setWebChromeClient(new WebChromeClient() {
             @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                try { startActivityForResult(p.createIntent(), 77); }
+                catch (Exception e) { fileCb = null; return false; }
+                return true;
+            }
+            @Override
             public boolean onJsConfirm(WebView v, String url, String msg, final JsResult r) {
                 new AlertDialog.Builder(MainActivity.this).setMessage(msg).setCancelable(false)
                     .setPositiveButton("OK", (d, w) -> r.confirm()).setNegativeButton("Batal", (d, w) -> r.cancel()).show();
@@ -205,15 +225,36 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame()) askUrl("Tidak bisa terhubung ke server.");
+                if (r.isForMainFrame()) showOffline();
             }
             @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
-                if (r.isForMainFrame() && e.getStatusCode() >= 500)
-                    askUrl("Server tidak merespons (kode " + e.getStatusCode() + "). Alamat mungkin sudah berganti.");
+                if (r.isForMainFrame() && e.getStatusCode() >= 500) showOffline();
             }
         });
         web.loadUrl(prefs.getString("url", DEFAULT_URL));
+    }
+
+    void showOffline() {
+        if (offlineShown) return;
+        offlineShown = true;
+        String h = "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+            + "<body style='margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px;box-sizing:border-box'>"
+            + "<div id='l' style='font-size:52px;margin-bottom:8px'>\uD83C\uDFB5</div><h2 style='margin:0 0 8px'>Tidak bisa terhubung</h2>"
+            + "<p style='color:#98989f;margin:0 0 24px'>Periksa koneksi internet kamu, lalu coba lagi.</p>"
+            + "<button onclick='NB.retry()' style='background:#ff375f;color:#fff;border:0;border-radius:99px;padding:14px 34px;font-size:16px;font-weight:600'>Coba lagi</button>"
+            + "<script>var n=0;document.getElementById('l').onclick=function(){if(++n>=5){n=0;NB.changeServer()}}</script></body></html>";
+        web.loadDataWithBaseURL(null, h, "text/html", "utf-8", null);
+    }
+
+    @Override
+    protected void onActivityResult(int rc, int res, Intent d) {
+        if (rc == 77 && fileCb != null) {
+            fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, d));
+            fileCb = null;
+            return;
+        }
+        super.onActivityResult(rc, res, d);
     }
 
     void askUrl(String msg) {

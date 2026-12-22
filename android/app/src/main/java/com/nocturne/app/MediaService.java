@@ -37,6 +37,7 @@ public class MediaService extends Service {
     Bitmap art;
     boolean playing = false, fg = false;
     long position = 0, duration = 0;
+    boolean liked = false, shuf = false;
 
     @Override
     public void onCreate() {
@@ -57,6 +58,7 @@ public class MediaService extends Service {
             }
             @Override public void onCustomAction(String action, Bundle extras) {
                 if ("heart".equals(action)) MainActivity.js("document.querySelector('[data-act=heart]').click()");
+                else if ("shuffle".equals(action)) MainActivity.js("document.getElementById('shufb').click()");
             }
         });
         session.setActive(true);
@@ -114,6 +116,13 @@ public class MediaService extends Service {
         if (meta || stateChanged) show();
     }
 
+    void setFlags(boolean l, boolean sh) {
+        if (l == liked && sh == shuf) return;
+        liked = l;
+        shuf = sh;
+        setState();
+    }
+
     void loadArt(final String u) {
         new Thread(() -> {
             try {
@@ -141,7 +150,8 @@ public class MediaService extends Service {
         session.setPlaybackState(new PlaybackState.Builder()
             .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
                 | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_SEEK_TO)
-            .addCustomAction("heart", "Suka", R.drawable.ic_heart)
+            .addCustomAction("heart", liked ? "Batal suka" : "Suka", liked ? R.drawable.ic_heart_fill : R.drawable.ic_heart)
+            .addCustomAction("shuffle", shuf ? "Acak mati" : "Acak", shuf ? R.drawable.ic_shuffle_on : R.drawable.ic_shuffle)
             .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, position, playing ? 1f : 0f)
             .build());
     }

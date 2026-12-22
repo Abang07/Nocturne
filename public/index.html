@@ -351,6 +351,14 @@ html[data-theme=light] .bt,html[data-theme=light] .cat{color:#fff}
 .mem i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#bf5af2);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}
 .mem b{font-weight:500}
 .rpill{color:var(--acc)}.rpill b{font-size:13px}
+.ctrls{gap:22px}
+.ctrls .sm svg{width:24px;height:24px;color:var(--sub);fill:none}
+.ctrls .sm.on svg{color:var(--acc)}
+#nbd2.on svg{color:var(--acc)}
+#nbd2 svg{fill:none}
+.npTop .seg button{font-size:12px;padding:4px 12px;color:var(--tx)}
+.npTop .seg{margin-left:auto}
+.nowp{margin-left:0}
 </style>
 </head>
 <body>
@@ -364,15 +372,15 @@ html[data-theme=light] .bt,html[data-theme=light] .cat{color:#fff}
 </div>
 
 <div id="np">
-  <div class="npTop"><button data-act="npclose"><span data-ico="down"></span></button><span>Sedang diputar</span><span class="nowp" id="npr"></span></div>
+  <div class="npTop"><button data-act="npclose"><span data-ico="down"></span></button><span>Sedang diputar</span><span class="nowp" id="npr"></span><div class="seg" id="vseg"><button class="on" data-act="vmode" data-m="photo">Foto</button><button data-act="vmode" data-m="video">Video</button></div></div>
   <div class="vid photo" id="vid"><div id="yt"></div><img id="npc" alt=""></div>
-  <div class="npInfo"><div class="m"><b id="nt"></b><span id="na"></span></div><button class="ic heart" id="nh" data-act="heart"><span data-ico="heart"></span></button></div>
+  <div class="npInfo"><div class="m"><b id="nt"></b><span id="na"></span></div><button class="ic" id="nbd2" data-act="dlnp" aria-label="Unduh"><span data-ico="dlb"></span></button><button class="ic heart" id="nh" data-act="heart"><span data-ico="heart"></span></button></div>
   <input type="range" id="seek" min="0" max="1000" value="0">
   <div class="times"><span id="tc">0:00</span><span id="td">0:00</span></div>
-  <div class="ctrls"><button data-act="prev"><span data-ico="prev"></span></button><button class="big" id="pp2" data-act="pp"><span data-ico="play"></span></button><button data-act="next"><span data-ico="next"></span></button></div>
+  <div class="ctrls"><button class="sm" id="shufb" data-act="shuf" aria-label="Acak"><span data-ico="shuffle"></span></button><button data-act="prev"><span data-ico="prev"></span></button><button class="big" id="pp2" data-act="pp"><span data-ico="play"></span></button><button data-act="next"><span data-ico="next"></span></button><button class="sm" id="repb" data-act="rep" aria-label="Ulangi"><span data-ico="repeat"></span></button></div>
   <div class="npAdd"><button class="btn ghost" data-act="addcur"><span data-ico="plus"></span> Tambah ke playlist</button></div>
   <div class="lyr"><h3>Lirik</h3><div id="lbody" class="lbody"></div></div>
-  <div class="nbar"><button id="nbl" data-act="lyrtoggle"><span data-ico="lyric"></span><i>Lirik</i></button><button data-act="queue"><span data-ico="queue"></span><i>Antrean</i></button><button data-act="ytm"><span data-ico="ext"></span><i>YT Music</i></button><button id="nbd" data-act="dlnp"><span data-ico="dlb"></span><i>Unduh</i></button><button id="nbr" data-act="room"><span data-ico="users"></span><i>Bareng</i></button><button data-act="share"><span data-ico="share"></span><i>Bagikan</i></button></div>
+  <div class="nbar"><button id="nbl" data-act="lyrtoggle"><span data-ico="lyric"></span><i>Lirik</i></button><button data-act="queue"><span data-ico="queue"></span><i>Antrean</i></button><button data-act="ytm"><span data-ico="ext"></span><i>YT Music</i></button><button id="nbr" data-act="room"><span data-ico="users"></span><i>Bareng</i></button><button data-act="share"><span data-ico="share"></span><i>Bagikan</i></button></div>
 </div>
 
 <nav>
@@ -428,6 +436,10 @@ user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z
 ,dl:sv('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14"/>',"nf"),
 dlb:sv(`<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14" ${ln}/>`),
 gear:sv(`<g ${ln}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g>`),
+shuffle:sv(`<g ${ln}><path d="M3 7h3.5c2 0 3.2 1 4.5 3l2 4c1.3 2 2.5 3 4.5 3H21M3 17h3.5c1.5 0 2.600-.6 3.600-1.800M14 8.200C14.900 7.400 15.900 7 17.500 7H21"/><path d="m18.500 4 2.500 3-2.500 3M18.500 14l2.500 3-2.500 3"/></g>`),
+repeat:sv(`<g ${ln}><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></g>`),
+repeat1:sv(`<g ${ln}><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/><path d="M11 10.500 12.500 9.500V14.500"/></g>`),
+check:sv(`<path d="m5 12.500 4.500 4.500L19 7.500" ${ln}/>`),
 users:sv(`<g ${ln}><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></g>`),
 trash:sv(`<g ${ln}><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></g>`)
 };
@@ -458,9 +470,8 @@ function loginSheet(m){
   <label class="afield">${I.lock}<input id="p" type="password" placeholder="Password" autocomplete="${r?"new":"current"}-password"><button type="button" data-act="eye">${I.eye}</button></label>
   ${r?'<div class="ahint">Minimal 4 karakter</div>':""}
   <div class="err" id="err"></div><button class="btn abig" data-act="submit">${r?"Daftar":"Masuk"}</button>
-  <div class="or" style="width:100%;max-width:380px">atau</div><div class="gbtn" id="gbtn" style="width:100%;max-width:380px"></div>
   <p class="aterms">Akunmu disimpan di server musik ini.</p>`;
-  a.classList.add("open");renderGoogle();
+  a.classList.add("open");
   a.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")a.querySelector("[data-act=submit]").click()});
   setTimeout(()=>$("#u").focus(),150);
 }
@@ -563,7 +574,7 @@ function detail(a){
   const f=a in SPEC,p=f?SPEC[a]():lib.playlists.find(x=>x.id===a);
   if(!p){view="lib";return render()}
   L.d=p.songs;
-  main.innerHTML=`<button class="back" data-act="back">${I.back}</button><div class="hero"><div class="cov ${a==="top"?"top":a==="fav"?"fav":""}">${a==="top"?I.flame:a==="fav"?I.heart:p.songs[0]?`<img src="${esc(p.songs[0].cover)}">`:I.note}</div><h1>${esc(p.name)}</h1><p>${p.songs.length} lagu</p><div class="acts"><button class="play" data-act="playall">${I.play}</button><button class="btn ghost sm" data-act="dlall">${I.dlb} Unduh semua</button>${f?"":'<button class="btn ghost" data-act="rename">Ubah nama</button><button class="btn ghost" data-act="delpl">Hapus</button>'}</div></div>`
+  main.innerHTML=`<button class="back" data-act="back">${I.back}</button><div class="hero"><div class="cov ${a==="top"?"top":a==="fav"?"fav":""}">${a==="top"?I.flame:a==="fav"?I.heart:p.songs[0]?`<img src="${esc(p.songs[0].cover)}">`:I.note}</div><h1>${esc(p.name)}</h1><p>${p.songs.length} lagu</p><div class="acts"><button class="play" data-act="playall">${I.play}</button><button class="btn ghost sm" data-act="shufall">${I.shuffle} Acak</button><button class="btn ghost sm" data-act="dlall">${I.dlb} Unduh semua</button><button class="btn ghost sm" data-act="sharepl">${I.share} Bagikan</button>${f?"":'<button class="btn ghost" data-act="rename">Ubah nama</button><button class="btn ghost" data-act="delpl">Hapus</button>'}</div></div>`
    +(p.songs.length?p.songs.map((s,i)=>songRow(s,"d",i)).join(""):'<p class="empty">Belum ada lagu.<br>Cari lagu, lalu tap ⋮ buat nambahin.</p>');
   hl();
 }
@@ -586,7 +597,7 @@ window.onYouTubeIframeAPIReady=()=>{
       if("mediaSession" in navigator)navigator.mediaSession.playbackState=p?"playing":"paused";
       if(p){wantPlay=true;ka.play().catch(()=>{})}
       else if(e.data===2){if(document.hidden&&wantPlay&&!isAu())setTimeout(()=>player.playVideo(),400);else if(!wantPlay)ka.pause()}
-      if(e.data===YT.PlayerState.ENDED)next()},
+      if(e.data===YT.PlayerState.ENDED)ended()},
     onError:()=>{if(cur&&playing!==cur.id){playing=cur.id;player.loadVideoById(cur.id)}else next()}
   }});
 };
@@ -594,14 +605,14 @@ let anchor=null;
 function play(key,i){
   const all=L[key]||[],s=all[i];
   if(room){const a=Math.max(0,i-100);roomAct("set",{queue:all.slice(a,a+300).map(roomSong),qi:i-a});return}
-  if(s&&s.src!=="au"&&!/^dl/.test(key)){queue=[s];qi=0;anchor=s}else{queue=[...all];qi=i;anchor=null}
+  if(s&&s.src!=="au"&&!/^(d|d2|l|dl|dl2)$/.test(key)){queue=[s];qi=0;anchor=s}else{queue=[...all];qi=i;anchor=null}
   load();
 }
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mainArtist=a=>String(a||"").split(",")[0].trim();
 let fillP=null;
 function refill(){
-  if(room)return Promise.resolve();
+  if(room||repMode===1)return Promise.resolve();
   if(fillP)return fillP;
   if(!cur||queue.length-qi-1>=6)return Promise.resolve();
   fillP=(async()=>{
@@ -648,7 +659,7 @@ function load(){
 }
 const mvc={};let playing="";
 async function startPlay(s,at=0){
-  const loc=await localUrl(s.id);if(cur!==s)return;
+  const loc=(vmode==="video"&&navigator.onLine)?null:await localUrl(s.id);if(cur!==s)return;
   if(loc){s.aud=true;s.local=true;try{ready&&player.pauseVideo()}catch{}au.src=loc;if(at)au.addEventListener("loadedmetadata",()=>{au.currentTime=at},{once:true});au.play().catch(()=>{});return}
   s.local=false;
   if(s.src==="au"){try{ready&&player.pauseVideo()}catch{}au.src="/api/au/stream/"+s.id.slice(3);au.play().catch(()=>{});return}
@@ -683,7 +694,7 @@ function syncLyr(c){
   const el=ps[k];
   if(el&&$("#np").classList.contains("open"))b.scrollTo({top:el.offsetTop-b.clientHeight/2+el.clientHeight/2,behavior:"smooth"});
 }
-const next=()=>{if(room){if(qi<queue.length-1)roomAct("goto",{qi:qi+1,from:qi});return}if(qi<queue.length-1){qi++;load()}else if(cur&&cur.src!=="au"){refill().then(()=>{if(qi<queue.length-1){qi++;load()}})}};
+const next=()=>{if(room){if(qi<queue.length-1)roomAct("goto",{qi:qi+1,from:qi});return}if(qi<queue.length-1){qi++;load()}else if(repMode===1&&queue.length){qi=0;load()}else if(cur&&cur.src!=="au"){refill().then(()=>{if(qi<queue.length-1){qi++;load()}})}};
 const prev=()=>{if(room){if(qi>0)roomAct("goto",{qi:qi-1,from:qi});return}if(qi>0){qi--;load()}};
 const hl=()=>document.querySelectorAll(".row[data-id]").forEach(e=>e.classList.toggle("on",!!cur&&e.dataset.id===cur.id));
 setInterval(()=>{
@@ -801,7 +812,7 @@ const isAu=()=>!!cur&&(cur.src==="au"||!!cur.aud);
 const setPP=p=>{$("#pp1").innerHTML=$("#pp2").innerHTML=p?I.pause:I.play;if("mediaSession" in navigator)navigator.mediaSession.playbackState=p?"playing":"paused"};
 au.onplay=()=>{if(isAu())setPP(true)};
 au.onpause=()=>{if(isAu())setPP(false)};
-au.onended=()=>{if(isAu())next()};
+au.onended=()=>{if(isAu())ended()};
 au.onerror=()=>{if(isAu()&&cur.local){toast("File unduhan tidak bisa diputar");next();return}if(isAu()&&cur.aud&&!cur.fb){cur.fb=true;cur.aud=false;ready?startPlay(cur):(pending=true);return}if(isAu()){toast("Lagu ini tidak bisa diputar");next()}};
 const E={
   get dur(){return isAu()?(au.duration||0):(ready&&player.getDuration?player.getDuration()||0:0)},
@@ -842,6 +853,7 @@ const mb=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024
 function settingsView(){
   const tot=dlMeta.reduce((a,m)=>a+(m.size||0),0),prev={system:"linear-gradient(90deg,#f2f2f7 50%,#1c1c1e 50%)",dark:"#1c1c1e",light:"#fff",amoled:"#000"};
   main.innerHTML=`<button class="back" data-act="back">${I.back}</button><h1 style="margin:6px 0 16px">Pengaturan</h1>
+  ${me?`<div class="set"><h4>Akun</h4><div class="srow" data-act="editp" style="cursor:pointer"><span class="mem" style="padding:0"><i>${av(me)}</i></span><b>Edit profil &amp; foto<small>${esc(me.name||me.username)}</small></b>${I.chev}</div></div>`:""}
   <div class="set"><h4>Tema</h4><div class="modes">${MODES.map(([k,n])=>`<button class="mode${tmode===k?" on":""}" data-act="tmode" data-m="${k}"><i style="background:${prev[k]}"></i>${n}</button>`).join("")}</div>
   <h4>Warna aksen</h4><div class="sw">${Object.entries(ACC).map(([k,a])=>`<button class="${tacc===k?"on":""}" style="background:${a[1]}" data-act="tacc" data-k="${k}" aria-label="${a[0]}"></button>`).join("")}</div></div>
   <div class="set"><h4>Unduhan &amp; offline</h4>
@@ -849,7 +861,7 @@ function settingsView(){
    <div class="srow" data-act="dlopen" style="cursor:pointer"><b>Lagu yang diunduh<small>${dlMeta.length} lagu · ${mb(tot)}</small></b>${I.chev}</div>
    ${dlMeta.length?`<div class="srow"><b>Hapus semua unduhan<small>File di folder HP tidak ikut terhapus</small></b><button class="btn ghost sm" data-act="dlclear">Hapus</button></div>`:""}</div>
   <div class="set"><h4>Dengar Bareng</h4><div class="srow" data-act="room" style="cursor:pointer"><b>${room?"Room "+esc(room.code):"Buat atau gabung room"}<small>Putar lagu sinkron bareng teman</small></b>${I.chev}</div></div>
-  ${window.NB&&NB.changeServer?`<div class="set"><h4>Server</h4><div class="srow"><b>Alamat server<small>Ganti kalau alamat tunnel berubah</small></b><button class="btn ghost sm" data-act="chsrv">Ganti</button></div></div>`:""}`;
+`;
 }
 
 /* ---------- unduhan & offline ---------- */
@@ -939,11 +951,12 @@ async function dlView(){
   hl();
 }
 const quick=()=>`<div class="quick"><button data-act="room"><span>${I.users}</span><b>Dengar Bareng</b><small>${room?"Room "+esc(room.code):"Sinkron sama teman"}</small></button><button data-act="dlopen"><span>${I.dlb}</span><b>Unduhan</b><small>${dlMeta.length} lagu offline</small></button></div>`;
-const offBox=()=>`<div class="empty">Tidak bisa terhubung ke server.<br>${dlMeta.length?"Lagu yang sudah diunduh tetap bisa diputar.":"Cek koneksi internet kamu."}<br><br><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn sm" data-act="reload">Coba lagi</button><button class="btn ghost sm" data-act="dlopen">Buka Unduhan</button>${window.NB&&NB.changeServer?'<button class="btn ghost sm" data-act="chsrv">Ganti server</button>':""}</div></div>`;
+const offBox=()=>`<div class="empty"><b style="font-size:18px;color:var(--tx)">Tidak ada koneksi</b><br>${dlMeta.length?"Lagu yang sudah diunduh tetap bisa diputar.":"Periksa internet kamu, lalu coba lagi."}<br><br><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn sm" data-act="reload">Coba lagi</button><button class="btn ghost sm" data-act="dlopen">Buka Unduhan</button></div></div>`;
 function dlUI(){
-  const b=$("#nbd");if(!b||!cur)return;
+  const b=$("#nbd2");if(!b||!cur)return;
   const has=dlIds.has(cur.id),busy=dlq.some(x=>x.id===cur.id);
-  b.classList.toggle("on",has||busy);b.querySelector("i").textContent=has?"Diunduh":busy?"Mengunduh":"Unduh";
+  b.classList.toggle("on",has||busy);b.style.opacity=busy&&!has?".5":"";b.title=has?"Diunduh":busy?"Mengunduh":"Unduh";
+  const ic=has?I.check:I.dlb;if(b.dataset.ic!==(has?"c":"d")){b.dataset.ic=has?"c":"d";b.firstElementChild.innerHTML=ic}
 }
 setInterval(dlUI,1000);
 
@@ -1007,16 +1020,16 @@ function roomUI(){
 }
 function roomSheet(code){
   if(room){
-    sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rshare" style="margin-top:14px">Bagikan undangan</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
+    sheet(`<h3>Dengar Bareng</h3><div class="rcode" id="rcode">${esc(room.code)}</div><p class="shint" style="text-align:center">Bagikan kode ini ke teman. Semua yang ada di room bisa putar, pause, dan ganti lagu.</p><div class="qh">${room.members.length} orang di room</div>${room.members.map(m=>`<div class="mem"><i>${esc((m.name||"?")[0].toUpperCase())}</i><b>${esc(m.name)}${m.id===cid?" (kamu)":""}</b></div>`).join("")}<button class="btn" data-act="rshare" style="margin-top:14px">Bagikan kode</button><button class="btn ghost" data-act="rleave">Keluar dari room</button>`);
     return;
   }
   sheet(`<h3>Dengar Bareng</h3><p class="shint" style="text-align:center;margin:0 0 12px">Dengerin lagu yang sama dengan waktu yang sinkron. Buat room, lalu kirim kodenya ke teman.</p><input id="rn" placeholder="Nama kamu" maxlength="30" value="${esc(rname())}"><button class="btn" data-act="rcreate">Buat room baru</button><div class="or">atau gabung pakai kode</div><input id="rc" placeholder="Kode room" maxlength="8" autocapitalize="characters" autocomplete="off" value="${esc(code||"")}"><div class="err" id="err"></div><button class="btn ghost" data-act="rjoin">Gabung</button>`);
 }
 async function roomShare(){
   if(!room)return;
-  const url=location.origin+"/?room="+room.code,text="Dengerin bareng aku di Nocturne! Kode room: "+room.code;
-  try{if(navigator.share){await navigator.share({title:"Dengar Bareng",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(text+"\n"+url);toast("Undangan disalin")}catch{toast("Kode room: "+room.code)}
+  const text="Dengerin bareng aku di Nocturne! Buka menu Dengar Bareng lalu masukkan kode room: "+room.code;
+  try{if(navigator.share){await navigator.share({title:"Dengar Bareng",text});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text);toast("Kode disalin")}catch{toast("Kode room: "+room.code)}
 }
 setInterval(()=>{
   if(!room||!room.state||!room.state.playing||!cur||!E.playing)return;
@@ -1025,6 +1038,76 @@ setInterval(()=>{
 function userPlay(){wantPlay=true;if(room)roomAct("resume",{pos:E.t});else E.play()}
 function userPause(){wantPlay=false;ka.pause();if(room)roomAct("pause",{pos:E.t});else E.pause()}
 const userSeek=x=>{if(room)roomAct("seek",{pos:x});else E.seek(x)};
+
+/* ---------- acak, ulangi, video, bagikan playlist ---------- */
+let shufOn=false,repMode=0,origQueue=null;
+function shufUI(){const b=$("#shufb");if(b)b.classList.toggle("on",shufOn);const r=$("#repb");if(r){r.classList.toggle("on",repMode>0);const i=repMode===2?"r1":"r";if(r.dataset.ic!==i){r.dataset.ic=i;r.firstElementChild.innerHTML=repMode===2?I.repeat1:I.repeat}}}
+function toggleShuf(){
+  if(room){toast("Acak tidak tersedia di Dengar Bareng");return}
+  shufOn=!shufOn;
+  if(shufOn){origQueue=[...queue];if(qi>=0)queue=[...queue.slice(0,qi+1),...shuf(queue.slice(qi+1))]}
+  else if(origQueue){const ids=new Set(queue.map(x=>x.id)),keep=origQueue.filter(x=>ids.has(x.id)),kid=new Set(keep.map(x=>x.id));queue=[...keep,...queue.filter(x=>!kid.has(x.id))];qi=Math.max(0,queue.findIndex(x=>cur&&x.id===cur.id));origQueue=null}
+  shufUI();toast(shufOn?"Acak nyala":"Acak mati");
+}
+function toggleRep(){
+  if(room){toast("Ulangi tidak tersedia di Dengar Bareng");return}
+  repMode=(repMode+1)%3;shufUI();toast(["Ulangi mati","Ulangi semua lagu","Ulangi satu lagu"][repMode]);
+}
+function ended(){
+  if(repMode===2&&!room&&cur){cur.cnt=0;E.seek(0);E.play();return}
+  next();
+}
+const vsegUI=()=>document.querySelectorAll("#vseg button").forEach(b=>b.classList.toggle("on",b.dataset.m===vmode));
+const plSongs=p=>p.songs.map(slim).filter(x=>x.id).map(x=>({...x,cover:/^https?:/.test(x.cover||"")?x.cover:undefined}));
+async function sharePl(){
+  const f=arg in SPEC,p=f?SPEC[arg]():lib.playlists.find(x=>x.id===arg);
+  if(!p||!p.songs.length)return toast("Playlist masih kosong");
+  try{
+    const r=await api("/api/pl",{method:"POST",body:{name:p.name,songs:plSongs(p)}});
+    sheet(`<h3>Bagikan playlist</h3><div class="rcode" id="plcode">${esc(r.code)}</div><p class="shint" style="text-align:center">Kirim kode ini ke temanmu. Mereka bisa memasukkannya lewat Koleksi, tombol +, lalu <b>Impor dari kode playlist</b>.</p><button class="btn" data-act="plshare" data-c="${esc(r.code)}" data-n="${esc(p.name)}">Bagikan kode</button><button class="btn ghost" data-act="plcopy" data-c="${esc(r.code)}">Salin kode</button>`);
+  }catch(e){toast(e.message||"Gagal membuat kode")}
+}
+const plText=(n,c)=>"Dengerin playlist \""+n+"\" di Nocturne! Buka Koleksi, ketuk +, pilih Impor dari kode playlist, lalu masukkan kode: "+c;
+const ACTS3={
+  shuf:toggleShuf,rep:toggleRep,
+  vmode:d=>{
+    if(d.m===vmode)return;
+    if(d.m==="video"){
+      if(cur&&cur.src==="au")return toast("Video tidak tersedia untuk lagu ini");
+      if(!navigator.onLine)return toast("Video butuh koneksi internet");
+      if(!ready)return toast("Pemutar video belum siap, coba sebentar lagi");
+    }
+    const t=cur?E.t:0;vmode=d.m;
+    $("#vid").classList.toggle("photo",vmode!=="video");vsegUI();
+    if(cur){cur.fb=false;if(vmode==="video")ka.play().catch(()=>{});else ka.pause();startPlay(cur,t)}
+  },
+  shufall:()=>{
+    if(!L.d||!L.d.length)return;
+    const orig=[...L.d];L.d2=shuf([...orig]);play("d2",0);
+    if(!room){origQueue=orig;shufOn=true;shufUI()}
+  },
+  sharepl:sharePl,
+  plshare:async d=>{
+    const text=plText(d.n,d.c);
+    try{if(navigator.share){await navigator.share({title:"Playlist Nocturne",text});return}}catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(text);toast("Kode disalin")}catch{toast("Kode playlist: "+d.c)}
+  },
+  plcopy:async d=>{try{await navigator.clipboard.writeText(d.c);toast("Kode disalin")}catch{toast("Kode playlist: "+d.c)}},
+  newpl2:()=>askName("Playlist baru","",n=>{lib.playlists.push({id:uid(),name:n,songs:[]});saveLib();render()}),
+  plimp:()=>{
+    if(!me)return loginSheet();
+    sheet('<h3>Impor playlist</h3><p class="shint" style="text-align:center;margin:0 0 12px">Masukkan kode playlist dari temanmu.</p><input id="plc" placeholder="Kode playlist" maxlength="10" autocapitalize="characters" autocomplete="off"><div class="err" id="err"></div><button class="btn" data-act="plimpgo">Impor</button>');
+    setTimeout(()=>{const i=$("#plc");if(i)i.focus()},80);
+  },
+  plimpgo:async()=>{
+    const c=($("#plc").value||"").trim().toUpperCase();
+    if(!/^[A-Z0-9]{4,10}$/.test(c)){$("#err").textContent="Kode tidak valid";return}
+    try{
+      const r=await api("/api/pl/"+c);
+      lib.playlists.push({id:uid(),name:r.name,songs:r.songs.map(slim)});saveLib();closeSheet();toast("Playlist \""+r.name+"\" ditambahkan");if(view==="lib")render();
+    }catch(e){$("#err").textContent=e.message||"Kode tidak ditemukan"}
+  },
+};
 
 const ACTS2={
   settings:()=>go("settings"),
@@ -1053,8 +1136,7 @@ const ACTS2={
   rleave:()=>{roomLeave();closeSheet()},
   rshare:roomShare,
   reload:()=>render(),
-  chsrv:()=>{try{NB.changeServer()}catch{}},
-};
+  };
 
 /* ---------- semua klik ---------- */
 function curPl(){return lib.playlists.find(x=>x.id===arg)}
@@ -1073,7 +1155,7 @@ document.addEventListener("click",e=>{
     login:()=>loginSheet(),
     chip:()=>{$("#q").value=d.q;doSearch(d.q)},
     playall:()=>L.d&&L.d.length&&play("d",0),
-    newpl:()=>askName("Playlist baru","",n=>{lib.playlists.push({id:uid(),name:n,songs:[]});saveLib();render()}),
+    newpl:()=>sheet('<h3>Playlist</h3><button class="opt" data-act="newpl2">＋ Playlist baru</button><button class="opt" data-act="plimp">Impor dari kode playlist</button>'),
     rename:()=>askName("Ubah nama",curPl().name,n=>{curPl().name=n;saveLib();render()}),
     delpl:()=>{if(confirm("Hapus playlist ini?")){lib.playlists=lib.playlists.filter(x=>x.id!==arg);saveLib();back()}},
     addpl:()=>pickSheet(pendingSong),
@@ -1126,25 +1208,22 @@ document.addEventListener("click",e=>{
     npopen:()=>$("#np").classList.add("open"),
     npclose:()=>$("#np").classList.remove("open"),
   };
-  (acts[a]||(ACTS2[a]&&(()=>ACTS2[a](d)))||(()=>{}))();
+  (acts[a]||(ACTS2[a]&&(()=>ACTS2[a](d)))||(ACTS3[a]&&(()=>ACTS3[a](d)))||(()=>{}))();
 });
 
-document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG"||i.dataset.r)return;i.dataset.r=1;
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;if(i.dataset.r){i.style.visibility="hidden";return}i.dataset.r=1;
   const c=i.closest("[data-l]"),s=c?(L[c.dataset.l]||[])[+c.dataset.i]:(i.id==="mc"||i.id==="npc")?cur:null;
   if(s&&s.src!=="au")i.src="https://i.ytimg.com/vi/"+s.id+"/mqdefault.jpg"},true);
 document.querySelectorAll("[data-ico]").forEach(e=>e.innerHTML=I[e.dataset.ico]);
 let vmode="photo";$("#vid").classList.add("photo");
 document.addEventListener("mousedown",e=>{if(e.target.closest(".hist"))e.preventDefault()});
 try{const c=JSON.parse(localStorage.getItem("libc")||"null");if(c&&me)lib=c}catch{}
-applyTheme();
+applyTheme();shufUI();
 if(!navigator.onLine)view="dl";
 addEventListener("offline",()=>toast("Kamu offline. Lagu yang diunduh tetap bisa diputar."));
 addEventListener("online",()=>toast("Kembali online"));
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-loadLib().then(render).then(()=>{
-  const q=new URLSearchParams(location.search).get("room");
-  if(q){history.replaceState(null,"",location.pathname);setTimeout(()=>roomSheet(q),300)}
-});
+loadLib().then(render);
 </script>
 </body>
 </html>
