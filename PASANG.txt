@@ -46,3 +46,11 @@ v1.4:
 == v1.6 ==
 - Hapus jeda-otomatis buatan sendiri (bikin lagu berhenti sendiri); pakai bawaan WebView.
 - Mode Video: gambar bergerak tampil lebih cepat, bar judul/logo YouTube terpotong.
+
+== v1.7 ==
+- Foto saja (tombol Foto/Video dihapus).
+- Tanpa internet: app dibuka dari cache (langsung Unduhan), bukan layar teks error.
+- Gambar sampul rusak: coba ulang lewat server, kalau tetap gagal disembunyikan.
+
+== v1.8 ==
+- Layanan musik tetap foreground saat dijeda sistem (status WhatsApp), agar tidak dibekukan / "tidak menanggapi".

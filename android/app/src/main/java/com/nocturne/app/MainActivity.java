@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
     static MainActivity inst;
     WebView web;
     SharedPreferences prefs;
-    boolean dialogOpen = false, offlineShown = false;
+    boolean dialogOpen = false, offlineShown = false, triedCache = false;
     ValueCallback<Uri[]> fileCb;
 
     static void js(final String code) {
@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void retry() { runOnUiThread(() -> { offlineShown = false; web.loadUrl(prefs.getString("url", DEFAULT_URL)); }); }
+        public void retry() { runOnUiThread(() -> { offlineShown = false; triedCache = false; web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); web.loadUrl(prefs.getString("url", DEFAULT_URL)); }); }
 
         @JavascriptInterface
         public void update(final String t, final String a, final String u, final boolean p, final double pos, final double dur) {
@@ -220,6 +220,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView v, String url) {
+                if (url != null && url.startsWith("http")) { v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); triedCache = false; }
                 v.evaluateJavascript(HOOK, null);
                 if (!hookToast) { hookToast = true; toast("Hook terpasang"); }
             }
@@ -237,6 +238,13 @@ public class MainActivity extends Activity {
 
     void showOffline() {
         if (offlineShown) return;
+        if (!triedCache) {
+            // coba buka aplikasi dari cache dulu (langsung ke Unduhan, tanpa layar error)
+            triedCache = true;
+            web.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+            web.loadUrl(prefs.getString("url", DEFAULT_URL));
+            return;
+        }
         offlineShown = true;
         String h = "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
             + "<body style='margin:0;background:#000;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px;box-sizing:border-box'>"

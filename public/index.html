@@ -395,7 +395,7 @@ html[data-theme] #vseg button.on{background:none!important;color:var(--bg)!impor
 </div>
 
 <div id="np">
-  <div class="npTop"><button data-act="npclose" aria-label="Tutup"><span data-ico="down"></span></button><div class="seg" id="vseg" data-m="photo"><button class="on" data-act="vmode" data-m="photo">Foto</button><button data-act="vmode" data-m="video">Video</button></div><span class="nowp" id="npr"></span></div>
+  <div class="npTop"><button data-act="npclose" aria-label="Tutup"><span data-ico="down"></span></button><span></span><span class="nowp" id="npr"></span></div>
   <div class="vid photo" id="vid"><div id="yt"></div><div id="disc"><img id="dlab" alt=""></div><img id="npc" alt=""></div>
   <div class="npInfo"><div class="m"><b id="nt"></b><span id="na"></span></div><button class="ic" id="nbd2" data-act="dlnp" aria-label="Unduh"><span data-ico="dlb"></span></button><button class="ic heart" id="nh" data-act="heart"><span data-ico="heart"></span></button></div>
   <input type="range" id="seek" min="0" max="1000" value="0">
@@ -1248,9 +1248,12 @@ document.addEventListener("click",e=>{
   (acts[a]||(ACTS2[a]&&(()=>ACTS2[a](d)))||(ACTS3[a]&&(()=>ACTS3[a](d)))||(()=>{}))();
 });
 
-document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;if(i.dataset.r){i.style.visibility="hidden";return}i.dataset.r=1;
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;
+  const st=+i.dataset.r||0;i.dataset.r=st+1;
   const c=i.closest("[data-l]"),s=c?(L[c.dataset.l]||[])[+c.dataset.i]:(i.id==="mc"||i.id==="npc")?cur:null;
-  if(s&&s.src!=="au")i.src="https://i.ytimg.com/vi/"+s.id+"/mqdefault.jpg"},true);
+  if(st===0){i.dataset.o=i.getAttribute("src")||"";if(s&&s.src!=="au"&&s.id){i.src="https://i.ytimg.com/vi/"+s.id+"/mqdefault.jpg";return}}
+  if(st<=1&&/^https?:/.test(i.dataset.o||"")&&navigator.onLine){i.src="/api/img?u="+encodeURIComponent(i.dataset.o);return}
+  i.style.visibility="hidden"},true);
 document.querySelectorAll("[data-ico]").forEach(e=>e.innerHTML=I[e.dataset.ico]);
 let vmode="photo";$("#vid").classList.add("photo");
 document.addEventListener("mousedown",e=>{if(e.target.closest(".hist"))e.preventDefault()});

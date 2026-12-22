@@ -110,8 +110,9 @@ public class MediaService extends Service {
             art = null;
             if (u.startsWith("http")) loadArt(u);
         }
+        main.removeCallbacks(relWl);
         if (playing && !wl.isHeld()) wl.acquire(6 * 60 * 60 * 1000L);
-        if (!playing && wl.isHeld()) wl.release();
+        if (!playing && wl.isHeld()) main.postDelayed(relWl, 5 * 60 * 1000L);
         if (meta) setMeta(); else setState();
         if (meta || stateChanged) show();
     }
@@ -157,14 +158,15 @@ public class MediaService extends Service {
     }
 
     void show() {
-        Notification n = build();
-        if (playing) {
+        try {
+            Notification n = build();
+            // tetap "foreground" walau sedang jeda (mis. dijeda sistem saat status WhatsApp),
+            // supaya HP tidak membekukan aplikasi dan lagu bisa lanjut lagi
             if (!fg) startFg(n); else nm.notify(ID, n);
-        } else {
-            if (fg) { stopForeground(Service.STOP_FOREGROUND_DETACH); fg = false; }
-            nm.notify(ID, n);
-        }
+        } catch (Throwable e) { /* abaikan */ }
     }
+
+    final Runnable relWl = () -> { if (!playing && wl != null && wl.isHeld()) wl.release(); };
 
     PendingIntent act(String action, int code) {
         Intent i = new Intent(this, MediaService.class).setAction(action);
